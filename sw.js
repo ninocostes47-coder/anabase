@@ -8,7 +8,7 @@ self.addEventListener("fetch", e => {
   const page = e.request.mode === "navigate", cle = page ? PAGE : e.request;
   e.respondWith((async () => {
     const c = await caches.open(VERSION), r = await c.match(cle, { ignoreSearch: true, ignoreVary: true });
-    if (r) { if (page) e.waitUntil(garder(PAGE).catch(() => { })); return r; } // mise à jour discrète pour la prochaine ouverture
+    if (r) { const copie = page && r.clone(); if (page) e.waitUntil((async () => { const avant = await copie.text().catch(() => ""); await garder(PAGE); const apres = await (await c.match(PAGE)).text(); if (avant && avant !== apres) for (const f of await self.clients.matchAll()) f.postMessage("maj"); })().catch(() => { })); return r; } // mise à jour discrète pour la prochaine ouverture
     const n = await fetch(e.request); if (n.ok && !n.redirected) e.waitUntil(c.put(cle, n.clone())); return n;
   })());
 });

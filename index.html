@@ -148,6 +148,12 @@ nav i{position:absolute;top:7px;left:calc(50% + 9px);width:9px;height:9px;border
 .maitreb{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;background:var(--c);color:var(--card);border-radius:18px;padding:12px}
 .maitreb .embl{width:76px;height:76px}.maitreb p{font:italic 1em/1.35 var(--serif)}.maitreb .barre{background:rgba(255,255,255,.28);height:8px;margin-top:7px}.maitreb .barre i{background:var(--card)}
 .texte{background:var(--card);border-radius:16px;padding:16px;font:1.04em/1.6 var(--serif)}
+.tuile b,.tuile span,.region b,.region span,.page h1,.page p{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+@media(max-width:350px){.titre{flex-wrap:wrap}.region{grid-template-columns:auto minmax(0,1fr)}.region>:last-child{grid-column:1/-1;display:flex;justify-content:center;gap:6px}}
+.asc{position:relative;height:156px;border-radius:18px;overflow:hidden;width:100%;display:block;transition:transform .12s}.asc:active{transform:scale(.985)}.asc .decor{position:absolute;inset:0;width:100%;height:100%}.asc>span{position:absolute;inset:auto 0 0;padding:34px 16px 13px;display:grid;gap:1px;color:#fff;background:linear-gradient(transparent,rgba(10,12,14,.82))}.asc b{font:600 1.5em/1.15 var(--serif)}
+.equipe{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}.equipe button{position:relative;background:var(--card);border-radius:14px;padding:8px 6px;display:grid;justify-items:center;text-align:center;gap:3px;box-shadow:inset 0 0 0 1.5px var(--c);align-content:start}.equipe button:disabled{opacity:.42}.equipe .mini{width:30px;height:30px;color:var(--c)}.equipe b{display:block;font-size:12px;line-height:1.2}.equipe small{display:block;font-size:12px;line-height:1.2;color:var(--mut)}.equipe i{position:absolute;top:5px;right:6px;min-width:20px;height:20px;border-radius:20px;background:var(--c);color:var(--card);font:600 12px/20px var(--sans)}
+.comp{display:grid;gap:6px;align-content:start}.comp p{line-height:1.25}
+.carte.e1{outline:2px solid var(--or);outline-offset:2px}.carte.e2{outline:4px double var(--or);outline-offset:2px}
 /* Bilan, fenêtres */
 .bilan{max-width:640px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top,0px)) 16px 28px;display:grid;gap:16px;text-align:center}
 .bilan>.bloc{text-align:left}
@@ -1305,6 +1311,183 @@ kripke:'<path class="t" d="M8 34 32 10h22v22L30 56z"/><path d="M8 34 32 10h22v22
 
 </script>
 <script>
+// Deuxième vague : philosophes, notions, étapes, raisonnements, dilemmes. Ajouté à la suite pour ne pas déplacer les étapes déjà jouées.
+D.auteurs.push(...[
+["confucius","Confucius","551 – 479 av. J.-C.",-551,0,2,"Pensée chinoise","Devenir humain est un apprentissage : la vertu d'humanité (ren) se forme dans les relations et s'exerce par les rites (li), qui donnent forme aux conduites.","Les Entretiens sont une compilation de disciples. Éviter d'y chercher un système : la leçon varie selon l'interlocuteur.",["aristote"],"Les tablettes de bambou des Entretiens"],
+["nagarjuna","Nāgārjuna","v. IIe – IIIe siècle",150,0,3,"Bouddhisme madhyamaka","Toutes choses sont vides de nature propre, car elles n'existent qu'en dépendance. Le vide n'est pas un néant : lui-même est vide.","Stances du milieu par excellence, chapitre XXIV : production en dépendance et vacuité disent la même chose. À distinguer du nihilisme.",["sextus","hume"],"Le cercle ouvert de la vacuité"],
+["ghazali","Al-Ghazâlî","1058 – 1111",1058,1,2,"Philosophie en terre d'islam","Les philosophes ne démontrent pas tout ce qu'ils avancent. Entre ce qu'on appelle cause et effet, il n'y a pas de lien nécessaire : Dieu crée leur succession.","L'Incohérence des philosophes vise surtout Avicenne ; Averroès lui répond dans L'Incohérence de l'incohérence. Le coton et le feu : 17e discussion.",["avicenne","averroes","malebranche"],"Le coton approché de la flamme"],
+["ibnkhaldoun","Ibn Khaldoun","1332 – 1406",1332,1,2,"Philosophie en terre d'islam","L'histoire a des lois : les dynasties naissent de l'esprit de corps (asabiyya), puis s'amollissent dans la vie urbaine et cèdent la place.","La Muqaddima (1377) se veut une science nouvelle de la société humaine. Se garder d'en faire simplement un précurseur de la sociologie.",["machiavel","montesquieu"],"Le cycle des dynasties"],
+["elisabeth","Élisabeth de Bohême","1618 – 1680",1618,2,2,"Cartésianisme","Comment l'âme, si elle n'est que substance pensante, peut-elle mouvoir le corps ? Ses lettres obligent Descartes à penser l'union et les passions.","Lettre du 6 mai 1643 : l'objection porte sur l'interaction. Les Passions de l'âme naissent en partie de cette correspondance.",["descartes","malebranche"],"La lettre scellée à Descartes"],
+["chatelet","Émilie du Châtelet","1706 – 1749",1706,2,2,"Lumières","La physique a besoin de principes : raison suffisante et contradiction encadrent les hypothèses, qui sont l'échafaudage de la science.","Institutions de physique (1740), chapitre IV sur les hypothèses. Traductrice des Principia de Newton, elle les associe à Leibniz.",["leibniz","bacon"],"Le prisme et la pomme"],
+["wollstonecraft","Mary Wollstonecraft","1759 – 1797",1759,2,2,"Lumières","La raison n'a pas de sexe : si les femmes paraissent frivoles, c'est l'effet d'une éducation qui les prive d'indépendance.","Défense des droits de la femme (1792) discute le livre V de l'Émile. L'argument est celui des Lumières, retourné contre leurs limites.",["rousseau","beauvoir","mill"],"La plume qui brise l'anneau"],
+["alain","Alain","1868 – 1951",1868,4,1,"Philosophie réflexive","Penser, c'est dire non : l'esprit s'éveille en refusant sa première croyance. Le citoyen obéit, mais il refuse d'adorer le pouvoir.","De son vrai nom Émile Chartier. Le Système des beaux-arts (1920) : l'artiste découvre son œuvre en la faisant, à la différence de l'artisan.",["descartes","weil","canguilhem"],"La girouette qui résiste au vent"],
+["jankelevitch","Vladimir Jankélévitch","1903 – 1985",1903,4,1,"Philosophie morale","Le temps est irréversible, l'avoir-été irrévocable. La morale vit d'intentions instantanées, le pardon pur est un événement sans raison.","Le Je-ne-sais-quoi et le Presque-rien (1957) ; Le Pardon (1967). Il distingue la mort en première, deuxième et troisième personne.",["bergson","levinas"],"La note de piano qui s'éteint"],
+["fanon","Frantz Fanon","1925 – 1961",1925,4,2,"Pensée anticoloniale","Le racisme colonial fabrique une aliénation vécue dans le corps même : le colonisé se voit par le regard du colon. La libération doit créer un homme neuf.","Peau noire, masques blancs (1952) corrige Hegel : en colonie, le maître n'attend pas la reconnaissance de l'esclave, mais son travail.",["hegel","sartre","beauvoir"],"Le masque partagé"],
+["foot","Philippa Foot","1920 – 2010",1920,4,2,"Éthique des vertus","Les vertus sont des dispositions dont l'être humain a besoin pour bien vivre : le bien moral est une forme de bonté naturelle.","Le cas du tramway apparaît dans un article de 1967 sur l'avortement et la doctrine du double effet. Le Bien naturel paraît en 2001.",["aristote","anscombe","thomas"],"L'aiguillage du tramway"],
+["murdoch","Iris Murdoch","1919 – 1999",1919,4,2,"Philosophie morale","La vie morale se joue moins dans le choix que dans l'attention : apprendre à voir justement autrui, contre les fantasmes de l'ego.","La Souveraineté du bien (1970) : la belle-mère M révise son regard sur D sans qu'aucune conduite change. Dette envers Platon et Simone Weil.",["platon","weil"],"La crécerelle à la fenêtre"],
+["bourdieu","Pierre Bourdieu","1930 – 2002",1930,4,2,"Sociologie critique","Les structures sociales s'incorporent en habitus, dispositions durables qui engendrent des pratiques ajustées. La domination dure en se faisant méconnaître.","La Distinction (1979) discute le jugement de goût kantien. L'habitus n'est ni un mécanisme ni un choix conscient.",["kant","durkheim","weber"],"L'échiquier des positions"],
+["butler","Judith Butler","naissance en 1956",1956,4,3,"Théorie critique","Le genre n'exprime pas une essence intérieure : il se constitue par la répétition d'actes normés, ce qui laisse place à leur déplacement.","Trouble dans le genre (1990). Performatif ne veut pas dire librement joué : la répétition est contrainte. Dette envers Austin et Foucault.",["austin","foucault","beauvoir"],"La silhouette aux contours répétés"],
+["nussbaum","Martha Nussbaum","née en 1947",1947,4,2,"Éthique des vertus","Une société juste assure à chacun les capabilités centrales d'une vie digne. Les émotions sont des jugements sur ce qui compte pour nous.","L'approche des capabilités est élaborée avec Amartya Sen ; Nussbaum en propose une liste. La Fragilité du bien (1986) relit les tragiques.",["aristote","rawls"],"La plante fragile et son tuteur"],
+["latour","Bruno Latour","1947 – 2022",1947,4,1,"Sociologie des sciences","Les modernes proclament la séparation de la nature et de la société tout en multipliant les êtres hybrides. Humains et non-humains agissent en réseaux.","Nous n'avons jamais été modernes (1991). La Vie de laboratoire, avec Steve Woolgar (1979), décrit la fabrication des faits sans les dire faux.",["bachelard","simondon","kuhn"],"Le réseau des hybrides"]
+].map(a => ({ id:a[0], nom:a[1], dates:a[2], b:a[3], p:a[4], r:a[5], ecole:a[6], these:a[7], copie:a[8], liens:a[9], image:a[10] })));
+
+D.concepts.push(...[
+["Ren","La vertu d'humanité, qui se forme et s'accomplit dans les relations avec autrui.","confucius","mor","Entretiens"],
+["Vacuité","L'absence de nature propre en toutes choses, puisqu'elles existent en dépendance.","nagarjuna","met","Stances du milieu, XXIV ; en sanskrit śūnyatā"],
+["Asabiyya","L'esprit de corps, solidarité qui porte un groupe au pouvoir puis s'épuise.","ibnkhaldoun","shu","Muqaddima"],
+["Hypothèse","Une supposition utile à la recherche, qui doit céder dès que l'expérience la contredit.","chatelet","log","Institutions de physique, IV"],
+["Irréversible","Le caractère du temps qui interdit tout retour en arrière et rend chaque instant unique.","jankelevitch","met","L'Irréversible et la Nostalgie"],
+["Double effet","Principe distinguant l'effet visé par une action et l'effet seulement prévu.","thomas","mor","Formulé à partir de Somme théologique, II-II, 64, 7 ; discuté par Foot"],
+["Attention","Un regard juste et patient porté sur la réalité d'autrui, délivré des fantasmes du moi.","murdoch","mor","La Souveraineté du bien ; repris de Simone Weil"],
+["Habitus","Un système de dispositions durables, acquises, qui engendre pratiques et jugements.","bourdieu","shu","Le Sens pratique"],
+["Violence symbolique","Une domination exercée avec la complicité de ceux qui la subissent sans la reconnaître.","bourdieu","pol","La Domination masculine"],
+["Performativité du genre","L'idée que le genre se constitue par la répétition réglée d'actes, sans essence préalable.","butler","shu","Trouble dans le genre"],
+["Capabilités","Les possibilités réelles qu'a une personne d'accomplir ce qu'elle a de bonnes raisons de valoriser.","nussbaum","pol","Notion élaborée avec Amartya Sen"],
+["Hybrides","Des êtres mêlant nature et société, que les modernes multiplient sans le reconnaître.","latour","shu","Nous n'avons jamais été modernes"],
+["Banalité du mal","L'idée que des crimes immenses peuvent être commis par absence de pensée.","arendt","mor","Eichmann à Jérusalem"],
+["Enracinement","Le besoin de l'âme de participer à une collectivité qui conserve un passé et un avenir.","weil","pol","L'Enracinement"],
+["Ambiguïté","La condition d'un être à la fois liberté souveraine et chose parmi les choses.","beauvoir","mor","Pour une morale de l'ambiguïté"]
+].map(c => ({ t:c[0], d:c[1], a:c[2], m:c[3], ref:c[4] })));
+
+D.oeuvres.push(...[["Entretiens (Lunyu)","confucius"],["Stances du milieu par excellence","nagarjuna"],["L'Incohérence des philosophes","ghazali",1095],["Muqaddima","ibnkhaldoun",1377],["Institutions de physique","chatelet",1740],["Discours sur le bonheur","chatelet"],["Défense des droits de la femme","wollstonecraft",1792],["Système des beaux-arts","alain",1920],["Propos sur le bonheur","alain"],["Le Je-ne-sais-quoi et le Presque-rien","jankelevitch",1957],["Le Pardon","jankelevitch",1967],["Peau noire, masques blancs","fanon",1952],["Les Damnés de la terre","fanon",1961],["Le Bien naturel","foot",2001],["La Souveraineté du bien","murdoch",1970],["La Distinction","bourdieu",1979],["Le Sens pratique","bourdieu",1980],["Trouble dans le genre","butler",1990],["La Fragilité du bien","nussbaum",1986],["Nous n'avons jamais été modernes","latour",1991]].map(o => ({ t:o[0], a:o[1], y:o[2] })));
+
+const NOUV = {
+met:{t:"Corps, esprit, personne",s:"Union, identité, conscience, temps vécu",q:[
+["Quelle difficulté Élisabeth de Bohême soumet-elle à Descartes en mai 1643 ?",["Comment une âme inétendue peut-elle déterminer les mouvements du corps ?","Comment prouver l'existence de Dieu sans tomber dans un cercle ?","Comment distinguer avec certitude la veille du sommeil ?","Comment les animaux peuvent-ils sentir sans avoir d'âme ?"],"Toute détermination du mouvement semble exiger impulsion et contact, donc étendue. Descartes répondra par la notion primitive de l'union.","elisabeth"],
+["Pour Locke, qu'est-ce qui fait l'identité personnelle à travers le temps ?",["La continuité d'une conscience qui se rapporte ses actes passés","La permanence d'une même substance immatérielle sous le flux des pensées","La persistance du même corps organisé","Le nom et le rôle que la société reconnaît"],"Essai sur l'entendement humain, II, 27. Locke distingue l'homme, la substance et la personne, terme d'usage juridique.","locke"],
+["Que vise Nagel lorsqu'il demande quel effet cela fait d'être une chauve-souris ?",["Le caractère subjectif de l'expérience, lié à un point de vue","L'infériorité des perceptions animales sur les nôtres","L'inutilité de principe de toute recherche sur le cerveau des animaux","L'existence d'une âme séparée chez les mammifères"],"Nous pouvons connaître l'écholocation de l'extérieur sans savoir ce que cela fait. Nagel n'en conclut pas que le physicalisme est faux.","nagel"],
+["Que Hume trouve-t-il quand il cherche son moi par introspection ?",["Toujours quelque perception particulière, jamais un moi distinct","Une substance simple et permanente, support de toutes les perceptions","Une volonté libre antérieure à toute impression","Une idée innée placée en nous par Dieu"],"Traité de la nature humaine, I, IV, 6 : l'esprit est comparé à un théâtre, dont nous ignorons même le lieu.","hume"],
+["Pour Nāgārjuna, que signifie la vacuité des choses ?",["Elles n'ont pas de nature propre, car elles existent en dépendance","Elles n'existent absolument pas, et toute parole sur elles est mensongère","Elles cachent une substance unique et éternelle","Elles sont créées de rien par une volonté divine"],"La vacuité s'oppose à l'être en soi, non à l'existence dépendante. La prendre pour une thèse sur le néant est l'erreur que les Stances écartent.","nagarjuna"],
+["Selon Jankélévitch, que faut-il distinguer de l'irréversible ?",["L'irrévocable : ce qui a été fait ne peut pas ne pas avoir été","L'éternel : ce qui échappe au temps parce que sa perfection l'en dispense","Le probable : ce qui arrivera selon toute vraisemblance","Le cyclique : ce qui revient à intervalles réguliers"],"L'irréversible interdit de revenir ; l'irrévocable interdit d'effacer. La nostalgie regarde le premier, le remords le second.","jankelevitch"],
+["Dans l'exemple bergsonien du verre d'eau sucrée, qu'apprend l'attente ?",["Que le temps vécu dure et n'est pas une simple mesure","Que la chimie échappe à toute loi scientifique","Que l'impatience déforme notre perception des phénomènes physiques","Que le mouvement se compose d'instants immobiles"],"L'Évolution créatrice, I : « je dois attendre que le sucre fonde ». Mon attente coïncide avec une durée qu'on ne peut allonger ni raccourcir à volonté.","bergson"]]},
+log:{t:"Raisonner juste",s:"Validité, sophismes, preuve et réfutation",q:[
+["Qu'est-ce qu'un argument déductif valide ?",["Un argument où les prémisses ne peuvent être vraies et la conclusion fausse","Un argument dont toutes les prémisses sont vraies et bien établies par l'expérience","Un argument dont la conclusion est tenue pour vraie","Un argument que les personnes compétentes acceptent"],"La validité regarde la forme. Un argument valide aux prémisses vraies est dit concluant (en anglais, sound)."],
+["De « si P, alors Q » et « non Q », que peut-on conclure ?",["Non P","Non Q implique P","P ou bien Q","Rien du tout"],"C'est le modus tollens. Popper en fait la forme logique de la réfutation : une conséquence fausse condamne au moins une prémisse."],
+["Pourquoi la vérification d'une prédiction ne prouve-t-elle pas une théorie, selon Popper ?",["Parce que conclure de Q à P affirme le conséquent","Parce que nos sens nous trompent constamment","Parce que toute théorie est contredite par les faits","Parce que les prédictions sont affaire de hasard"],"D'autres hypothèses peuvent entraîner la même conséquence. D'où l'asymétrie entre vérification et réfutation.","popper"],
+["Qu'objecte la thèse de Duhem et Quine à la réfutation d'une hypothèse isolée ?",["L'expérience met à l'épreuve un ensemble d'hypothèses, jamais une seule","L'expérience est toujours trop imprécise pour contredire une théorie physique","Une hypothèse n'a de sens que pour son inventeur","Une seule observation suffit à renverser une science"],"Face à un échec, on peut toujours se demander quelle partie réviser. « Deux dogmes de l'empirisme » (1951) étend l'idée au tout du savoir.","quine"],
+["À quoi servent les hypothèses selon Émilie du Châtelet ?",["À guider la recherche, à condition de céder devant l'expérience contraire","À remplacer l'expérience lorsque celle-ci s'avère trop coûteuse ou trop difficile","À satisfaire l'imagination, sans utilité pour la science","À établir les vérités premières de la métaphysique"],"Institutions de physique, IV : elle les défend contre les newtoniens qui les bannissent et contre les cartésiens qui en abusent.","chatelet"],
+["Quel problème pose le nouveau prédicat « vleu » imaginé par Goodman ?",["Les mêmes observations confirment des projections incompatibles","Les couleurs n'existent que dans l'esprit qui perçoit","Le langage ordinaire est trop pauvre pour décrire les nuances de couleurs","Les émeraudes peuvent changer soudainement de composition"],"Est vleu ce qui est examiné avant t et vert, ou non examiné avant t et bleu. Il faut expliquer pourquoi certains prédicats seulement sont projectibles.","goodman"],
+["Pour Austin, que faut-il à « Je vous déclare mariés » pour réussir ?",["Des circonstances et une procédure appropriées","Une correspondance exacte avec un fait antérieur à l'énoncé","Une intention secrète partagée par le public","Une démonstration de la valeur du mariage"],"Un performatif n'est ni vrai ni faux : il est heureux ou malheureux. Prononcé par un acteur, il échoue à marier.","austin"]]},
+mor:{t:"Retour aux vertus",s:"Attention, double effet, vie bonne",q:[
+["Que reproche Anscombe à la philosophie morale moderne en 1958 ?",["De garder l'idée d'obligation sans le législateur qui lui donnait sens","De s'intéresser aux vertus des Anciens plus qu'aux devoirs des hommes d'aujourd'hui","De refuser toute place au calcul des conséquences","De fonder la morale sur la seule révélation"],"« Modern Moral Philosophy » : mieux vaudrait une psychologie de l'action et des vertus. Le mot conséquentialisme vient de cet article.","anscombe"],
+["Que montre l'exemple de la belle-mère M chez Iris Murdoch ?",["Un travail moral réel peut se faire dans le regard, sans acte visible","Les jugements sur autrui sont toujours guidés par l'intérêt","Une bonne action efface les mauvaises pensées qui l'ont précédée ou accompagnée","La famille est le premier lieu de la contrainte sociale"],"M apprend à voir sa bru avec justice et non plus avec jalousie. Murdoch vise une morale réduite au choix et à la conduite observable.","murdoch"],
+["Dans la doctrine du double effet, quel effet mauvais peut être admis ?",["Celui qui est prévu sans être voulu, ni comme fin ni comme moyen","Celui que l'agent regrette sincèrement et s'efforce ensuite de réparer","Celui dont l'agent n'avait aucune connaissance","Celui qui touche un nombre réduit de personnes"],"Il faut aussi une raison proportionnée. On la rattache à Thomas d'Aquin sur la légitime défense (II-II, 64, 7).","thomas"],
+["Comment Philippa Foot comprend-elle finalement la bonté morale ?",["Comme une forme de bonté naturelle propre au vivant humain","Comme l'expression d'une émotion de celui qui parle","Comme un commandement que la raison pure se donne à elle-même","Comme le plus grand bonheur du plus grand nombre"],"Le Bien naturel : de même que de bonnes racines servent au chêne, les vertus servent à l'être humain. Elle s'écarte du non-cognitivisme.","foot"],
+["Qu'est-ce que la « fragilité du bien » pour Nussbaum ?",["La vie bonne dépend en partie de biens que la fortune peut ôter","La vertu s'use avec le temps et doit être soutenue par des lois sévères","Le bien n'est qu'une apparence produite par les conventions","La morale s'effondre dès qu'elle est discutée"],"La vulnérabilité appartient aux biens les plus précieux, comme l'amitié. Les tragiques et Aristote le disent contre l'autosuffisance.","nussbaum"],
+["Que signifie la « banalité du mal » pour Arendt ?",["Le mal extrême peut naître de l'absence de pensée, sans motif profond","Le mal est si fréquent qu'il ne mérite plus d'indignation","Chaque être humain cache un bourreau prêt à agir","Les crimes d'État sont collectifs et n'engagent la responsabilité de personne"],"Le mot vise l'auteur, non les crimes. Arendt ne disculpe pas Eichmann : elle approuve sa condamnation.","arendt"],
+["Pour Beauvoir, pourquoi ma liberté doit-elle vouloir celle des autres ?",["Parce que mes projets n'ont de sens que repris par d'autres libertés","Parce que l'État punit ceux qui oppriment leurs semblables","Parce que toutes les libertés sont identiques par nature","Parce que la pitié nous attache d'instinct à tous ceux que nous voyons souffrir"],"Pour une morale de l'ambiguïté : une existence ne se fonde pas seule. L'oppression mutile aussi le monde de celui qui opprime.","beauvoir"]]},
+pol:{t:"Domination et émancipation",s:"Genre, colonie, capabilités, consentement",q:[
+["Quel argument Wollstonecraft oppose-t-elle à Rousseau sur l'éducation des femmes ?",["La faiblesse qu'on leur prête est produite par l'éducation qu'on leur donne","La nature leur donne une raison supérieure, que les hommes refusent d'admettre","L'éducation est inutile à ceux qui gouvernent la maison","Le livre V de l'Émile ne parle que d'une société future"],"Défense des droits de la femme (1792). Former Sophie pour plaire, c'est la priver de la vertu, qui suppose l'exercice de la raison.","wollstonecraft"],
+["En quoi Fanon s'écarte-t-il de la dialectique hégélienne du maître et de l'esclave ?",["En colonie, le maître veut du travail et non une reconnaissance","En colonie, l'esclave a déjà obtenu la pleine égalité","En colonie, le conflit se règle par le dialogue","En colonie, le maître finit par dépendre de l'esclave et le reconnaît"],"Peau noire, masques blancs : la réciprocité que Hegel suppose fait défaut. L'aliénation passe aussi par la langue et le regard.","fanon"],
+["Que demande l'approche des capabilités pour juger une situation ?",["Ce que chacun est réellement en mesure de faire et d'être","Combien de ressources et de droits chacun a reçus en partage","Quelle satisfaction chacun déclare éprouver","Quel mérite chacun a montré dans l'effort"],"À ressources égales, deux personnes n'ont pas les mêmes possibilités. Et l'on peut s'adapter à une vie mutilée : la satisfaction ne suffit pas.","nussbaum"],
+["Pourquoi la violence symbolique est-elle difficile à combattre selon Bourdieu ?",["Les dominés la perçoivent avec les catégories mêmes de la domination","Elle repose sur une menace physique toujours visible","Elle est exercée par une administration tenue secrète","Les dominants l'ignorent entièrement, tandis que les dominés ne cessent de la dénoncer"],"Elle ne réclame pas un consentement délibéré : elle agit par des dispositions incorporées, d'où la limite d'une simple prise de conscience.","bourdieu"],
+["Quel paradoxe La Boétie met-il au centre de la Servitude volontaire ?",["Un seul homme n'a de puissance que celle que les autres lui prêtent","Les tyrans les plus cruels sont aussi les plus aimés de Dieu","Les peuples libres finissent toujours par désirer la guerre","Les lois justes sont toujours plus difficiles à suivre que les ordres d'un tyran"],"« Soyez résolus de ne servir plus, et vous voilà libres. » Coutume, divertissements et chaîne des complices expliquent la durée du tyran.","laboetie"],
+["Qu'est-ce qui explique l'essor puis le déclin des dynasties chez Ibn Khaldoun ?",["Une solidarité de groupe forte au départ, puis dissoute par le luxe","Une décision de Dieu sans rapport avec la vie des groupes","Une suite de hasards que l'historien doit raconter sans chercher à les expliquer","Un progrès continu de la raison dans les institutions"],"L'asabiyya s'use dans la vie sédentaire. Il en déduit une critique des récits : un fait doit s'accorder avec la nature de la société.","ibnkhaldoun"],
+["Que veut dire Alain lorsqu'il recommande d'obéir sans adorer ?",["L'ordre exige l'obéissance, la liberté interdit le culte du pouvoir","La religion doit rester séparée de l'autorité que l'État exerce sur les corps","Le bon citoyen désobéit dès qu'il est en désaccord","Le chef mérite l'amour tant qu'il se montre compétent"],"Le citoyen contre les pouvoirs : tout pouvoir abuse s'il est cru. Le contrôle vient d'esprits qui obéissent en jugeant.","alain"]]},
+est:{t:"Voir, faire, juger",s:"Création, goût, reproduction",q:[
+["Qu'est-ce qui distingue l'artiste de l'artisan selon Alain ?",["L'idée lui vient à mesure qu'il fait, il est spectateur de son œuvre","L'artiste possède une habileté technique bien supérieure","L'artiste réalise fidèlement un plan conçu à l'avance, l'artisan improvise","L'artisan travaille par plaisir et l'artiste par métier"],"Système des beaux-arts : « l'idée précède et règle l'exécution », dit-il de l'industrie. Le beau vers n'est pas d'abord en projet.","alain"],
+["Que reproche Bourdieu à l'idée kantienne d'un goût désintéressé ?",["Elle prend pour universelle une disposition socialement située","Elle réduit le jugement de goût à une simple sensation","Elle fait dépendre la beauté de l'utilité que l'objet présente pour nous","Elle interdit aux artistes d'enfreindre les règles"],"La Distinction : le regard pur suppose une distance à la nécessité. L'objection porte sur les conditions du jugement plus que sur son analyse.","bourdieu"],
+["Que perd l'œuvre avec sa reproduction technique, selon Benjamin ?",["Son aura, liée à son existence unique ici et maintenant","Sa forme, que la copie ne peut jamais restituer","Son auteur, dont le nom cesse d'être connu","Sa valeur d'exposition, puisque l'original seul mérite d'être montré"],"C'est au contraire la valeur d'exposition qui l'emporte sur la valeur cultuelle. Benjamin y voit aussi des possibilités politiques.","benjamin"],
+["Selon Goodman, quelle question faut-il substituer à « Qu'est-ce que l'art ? » ?",["« Quand y a-t-il art ? »","« À qui appartient l'art ? »","« Pourquoi l'art plaît-il ? »","« L'art est-il encore utile ? »"],"Manières de faire des mondes : un objet fonctionne comme œuvre lorsqu'il symbolise d'une certaine manière, et peut cesser de le faire.","goodman"],
+["Pourquoi le jugement « ceci est beau » prétend-il à l'universalité chez Kant ?",["Il repose sur un libre jeu des facultés communes à tous","Il s'appuie sur un concept déterminé de la perfection","Il exprime l'accord que l'on constate entre la plupart des gens cultivés","Il découle de l'utilité que chacun peut reconnaître"],"Universalité sans concept : j'exige l'assentiment d'autrui sans pouvoir le lui démontrer. L'agréable, lui, ne vaut que pour moi.","kant"],
+["Que devient la catharsis dans la lecture de la Poétique ?",["Un effet de la tragédie, à travers la pitié et la frayeur","Une règle imposant l'unité de lieu aux auteurs","Un défaut des spectacles que le législateur doit interdire","Une étape de l'intrigue où le héros reconnaît son erreur"],"Poétique, 6. Le mot n'y est pas expliqué : purgation, purification ou clarification, l'interprétation reste débattue.","aristote"],
+["Quelle est la fonction de l'art selon Bergson dans Le Rire ?",["Écarter les généralités utiles pour montrer la réalité même","Divertir l'intelligence fatiguée par l'action","Représenter des idées éternelles sous une forme sensible et harmonieuse","Renforcer les symboles qui unissent la société"],"L'action ne retient des choses que leurs étiquettes. L'artiste, plus détaché, perçoit et fait percevoir l'individualité.","bergson"]]},
+shu:{t:"La société incorporée",s:"Habitus, genre, réseaux, récits",q:[
+["Qu'est-ce que l'habitus évite, selon Bourdieu ?",["L'alternative du mécanisme et du choix pleinement conscient","L'influence de la famille sur les conduites des enfants","La nécessité d'enquêter longuement sur les pratiques les plus ordinaires","L'idée que les goûts varient selon les groupes"],"Structures structurées, prédisposées à fonctionner comme structures structurantes : l'agent improvise, mais à partir de dispositions acquises.","bourdieu"],
+["Quel contresens Butler écarte-t-elle à propos du genre performatif ?",["Qu'il serait un rôle choisi librement chaque matin","Qu'il aurait un rapport avec des normes sociales","Qu'il supposerait la répétition de certains actes","Qu'il pourrait être transformé avec le temps"],"La répétition est contrainte par des normes. C'est justement parce qu'elle doit être refaite qu'elle peut être déplacée.","butler"],
+["Que montre selon Latour la prolifération des hybrides ?",["Les modernes mêlent sans cesse ce qu'ils prétendent séparer","La science a perdu toute objectivité en se mêlant de politique","La nature a définitivement disparu derrière la technique","Les sociétés anciennes étaient déjà pleinement modernes"],"Un trou dans la couche d'ozone est à la fois chimique, industriel et politique. La purification et la médiation vont ensemble.","latour"],
+["Qu'appelle-t-on fait social total chez Marcel Mauss ?",["Un phénomène où s'expriment ensemble toutes les institutions","Une règle commune à toutes les sociétés humaines, comme l'interdit de l'inceste","Un événement qui touche simultanément tous les individus","Une statistique portant sur la population entière"],"Essai sur le don (1925) : l'échange cérémoniel est à la fois juridique, économique, religieux, moral et esthétique."],
+["Comment Freud justifie-t-il l'hypothèse de l'inconscient en 1915 ?",["Il rend intelligibles les lacunes de la conscience","L'observation du cerveau en a montré l'emplacement","Les rêves annoncent toujours des événements réels","La conscience n'existe pas et doit être abandonnée"],"Métapsychologie : l'hypothèse est nécessaire et légitime. Son gain de sens est l'argument ; Alain et Sartre le contestent.","freud"],
+["Que désigne la neutralité axiologique chez Weber ?",["Le savant ne doit pas faire passer ses évaluations pour des résultats","Le savant ne doit avoir aucune conviction personnelle","Le savant doit choisir des sujets sans rapport aux valeurs","Le savant doit traiter les faits humains exactement comme des choses physiques"],"Le rapport aux valeurs oriente légitimement le choix des questions. C'est le jugement de valeur dans les résultats qui est exclu.","weber"],
+["Pour Ricœur, qu'apporte le récit à l'identité ?",["Il unit la permanence et le changement dans l'histoire d'une vie","Il remplace les souvenirs véritables par une fiction utile","Il prouve qu'un moi identique se cache sous nos actes","Il dissout la responsabilité de l'agent dans la suite des événements racontés"],"Soi-même comme un autre distingue mêmeté (idem) et ipséité (ipse). La promesse tenue illustre un maintien de soi qui n'est pas inertie.","ricoeur"]]},
+his:{t:"Élargir la carte",s:"Voix longtemps tenues à l'écart",q:[
+["Que vise Al-Ghazâlî avec l'exemple du coton et du feu ?",["Nous observons une succession, non un lien nécessaire entre les deux","Le feu est un élément supérieur aux corps végétaux","La nature obéit à des lois nécessaires que Dieu même ne pourrait suspendre","Les sens suffisent pour connaître l'essence des choses"],"L'Incohérence des philosophes, 17e discussion. On le rapproche de Malebranche et de Hume, mais Ghazâlî y défend la puissance divine.","ghazali"],
+["Quel ouvrage Averroès oppose-t-il à la critique d'Al-Ghazâlî ?",["L'Incohérence de l'incohérence","Le Guide des égarés","La Consolation de Philosophie","Le Livre de la guérison"],"Le Discours décisif traite d'une autre question : le statut légal de la philosophie au regard de la Loi révélée.","averroes"],
+["Pour Confucius, à quoi servent les rites ?",["À donner aux relations une forme qui humanise chacun","À obtenir des dieux la richesse et la victoire","À distinguer les savants du peuple ignorant","À remplacer une sincérité trompeuse par l'obéissance pure"],"Entretiens, XII, 1 : se maîtriser et revenir aux rites, voilà l'humanité. Sans ren, les rites sont vides.","confucius"],
+["Quelle œuvre Émilie du Châtelet a-t-elle traduite et commentée ?",["Les Principes mathématiques, de Newton","L'Essai philosophique concernant l'entendement humain, de Locke","Le Dialogue sur les deux grands systèmes, de Galilée","Les Essais de Théodicée, de Leibniz"],"Parue après sa mort, elle reste la traduction française de référence. Leibniz avait écrit la Théodicée directement en français.","chatelet"],
+["À quoi Élisabeth de Bohême pousse-t-elle Descartes dans leur correspondance ?",["À approfondir l'union de l'âme et du corps et les passions","À renoncer au doute méthodique et au cogito","À rédiger un traité sur l'éducation des princes","À reconnaître que les animaux possèdent une raison comparable à la nôtre"],"Elle objecte aussi que la maladie et les malheurs troublent la raison : la béatitude ne dépend pas de nous seuls. Les Passions de l'âme : 1649.","elisabeth"],
+["Dans quel ordre ces trois textes ont-ils paru ?",["Défense des droits de la femme, De l'assujettissement des femmes, Le Deuxième Sexe","De l'assujettissement des femmes, Le Deuxième Sexe, Défense des droits de la femme","Le Deuxième Sexe, Défense des droits de la femme, De l'assujettissement des femmes","De l'assujettissement des femmes, Défense des droits de la femme, Le Deuxième Sexe"],"Wollstonecraft, 1792 ; John Stuart Mill, 1869 ; Beauvoir, 1949.","mill"],
+["Qui est l'autrice de l'article qui introduit le cas du tramway ?",["Philippa Foot","Iris Murdoch","Martha Nussbaum","Hannah Arendt"],"« Le problème de l'avortement et la doctrine du double effet », 1967. Judith Jarvis Thomson donnera au cas son nom et ses variantes.","foot"]]},
+agr:{t:"Relier le programme",s:"La vie, la morale, Plotin et Marx",q:[
+["En quoi la vie est-elle première chez Plotin ?",["L'Intelligence elle-même est vie, dont la vie sensible est l'image","La vie organique produit peu à peu la pensée et le divin","La vie est un désordre de la matière que l'âme doit fuir pour se retrouver","La vie appartient aux corps et cesse avec l'ascension de l'âme"],"La vie se dit en plusieurs sens, selon des degrés de clarté : ennéades I, 4 et III, 8. L'Un, lui, est au-delà de la vie.","plotin"],
+["Comment Marx définit-il l'activité vitale humaine dans les Manuscrits de 1844 ?",["Une activité libre et consciente, dont l'homme fait un objet","Une lutte pour la survie que seul le langage distingue de celle des animaux","Une contemplation des lois éternelles de la nature","Une obéissance aux besoins immédiats du corps"],"L'animal se confond avec son activité vitale. Le travail aliéné renverse ce rapport : l'activité générique devient simple moyen d'exister.","marx"],
+["Quel rapprochement entre Canguilhem et Nietzsche est légitime ?",["Vivre, c'est évaluer et non subir passivement un milieu","Vivre, c'est tendre à un équilibre sans tension","Vivre, c'est obéir à des normes que la statistique permet d'établir","Vivre, c'est accomplir un plan voulu par un créateur"],"Le vivant institue des normes. Mais Canguilhem part de la clinique et de l'expérience du malade, non de la volonté de puissance.","canguilhem"],
+["Pourquoi Kant refuse-t-il de fonder la morale sur le bonheur ?",["Le bonheur est un idéal de l'imagination, sans règle universelle","Le bonheur est un bien illusoire qu'il faut mépriser","Le bonheur est réservé par nature à un petit nombre","Le bonheur contredit toujours le devoir, qui exige notre souffrance"],"Fondements, II. Kant ne condamne pas le bonheur : le souverain bien l'unit à la vertu, comme sa conséquence espérée.","kant"],
+["Quelle tension faut-il tenir dans une leçon sur la « valeur de la vie » ?",["La vie est condition de toute valeur, mais non la valeur suprême","La vie est un fait biologique, donc étranger à toute valeur","La vie est sacrée, donc aucune action ne peut légitimement la mettre en danger","La vie est privée, donc la philosophie n'en dit rien"],"Le sacrifice, la dignité et la liberté montrent qu'on peut préférer autre chose à sa survie. Une bonne copie ne sépare ni ne confond les deux."],
+["Chez Plotin, d'où vient le mal qui touche l'âme ?",["De son inclination vers la matière, privation de bien","De la volonté mauvaise d'une seconde divinité","De l'Un, qui contient tous les contraires","De la société, qui corrompt sa bonté naturelle"],"Ennéades, I, 8. Contre les gnostiques (II, 9), Plotin soutient que le monde sensible, image du divin, n'est pas mauvais.","plotin"],
+["Que signifie la thèse selon laquelle ce n'est pas la conscience qui détermine la vie ?",["Les idées naissent de l'activité matérielle des hommes réels","Les hommes agissent sans jamais savoir ce qu'ils font","Les idées sont de simples illusions, sans aucun effet sur l'histoire réelle","La biologie suffit à expliquer l'histoire des sociétés"],"L'Idéologie allemande, avec Engels. « Vie » désigne ici la production sociale de l'existence, ce qui interdit le contresens biologique.","marx"]]}
+};
+for (const m in NOUV) D.parcours[m].push(NOUV[m]);
+
+// Raisonnements : [argument, bon diagnostic, leurres, explication]
+const SO = { con:"Affirmation du conséquent", ant:"Négation de l'antécédent", cercle:"Pétition de principe", homme:"Attaque contre la personne", pente:"Pente glissante", faux:"Faux dilemme", paille:"Homme de paille", post:"Confusion entre succession et cause", etre:"Passage de l'être au devoir-être", aut:"Argument d'autorité", equi:"Équivocité d'un terme", comp:"Composition : du tout à partir des parties", hat:"Généralisation hâtive", val:"Raisonnement valide", ign:"Appel à l'ignorance" };
+D.arguments = [
+["Si Socrate est à Thèbes, il est en Béotie. Or Socrate est en Béotie. Donc il est à Thèbes.","con",["ant","val","comp"],"Il peut être en Béotie sans être à Thèbes : la condition était suffisante, non nécessaire."],
+["Si un acte est contraint, il n'est pas libre. Or cet acte n'est pas contraint. Donc il est libre.","ant",["con","val","faux"],"L'absence de contrainte ne suffit pas : l'ignorance, par exemple, peut aussi ôter la liberté."],
+["Si l'âme était étendue, elle serait divisible. Or elle n'est pas divisible. Donc elle n'est pas étendue.","val",["ant","con","cercle"],"Modus tollens. On peut contester les prémisses, comme le ferait un matérialiste, mais non la forme."],
+["Ce livre dit la vérité, puisqu'il est inspiré par Dieu ; et nous le savons parce que le livre l'affirme.","cercle",["aut","val","equi"],"La conclusion sert déjà de prémisse. Descartes évoque ce cercle dans l'épître dédicatoire des Méditations."],
+["Rousseau a abandonné ses enfants : son traité d'éducation est donc sans valeur.","homme",["aut","hat","etre"],"La conduite d'un auteur ne réfute pas ses arguments, même si elle peut poser une autre question."],
+["Les hommes ont toujours fait la guerre ; il est donc légitime qu'ils la fassent.","etre",["hat","post","pente"],"D'un fait, même constant, aucune norme ne suit sans prémisse normative. Le point est souligné par Hume (Traité, III, I, 1)."],
+["Ou bien vous admettez une morale absolue, ou bien tout est permis.","faux",["pente","paille","ant"],"D'autres positions existent : une morale sans fondement absolu peut encore distinguer et obliger."],
+["Vous critiquez la technique ? Vous voulez donc que nous retournions à la vie des cavernes.","paille",["faux","homme","con"],"On remplace la thèse par une caricature plus facile à réfuter."],
+["Autoriser l'euthanasie dans un seul cas conduira inévitablement à supprimer les plus faibles.","pente",["paille","con","post"],"L'enchaînement est affirmé, non établi. Avec des étapes démontrées, l'argument pourrait devenir sérieux."],
+["Après l'essor de l'imprimerie vinrent les guerres de Religion : l'imprimerie en est donc la cause.","post",["con","comp","aut"],"Venir après n'est pas venir de. Il faudrait établir un mécanisme et comparer d'autres facteurs."],
+["Chaque atome de cette table est invisible : la table est donc invisible.","comp",["equi","hat","val"],"Une propriété des parties ne passe pas automatiquement au tout."],
+["La fin d'une chose est sa perfection. Or la mort est la fin de la vie. Donc la mort est la perfection de la vie.","equi",["con","comp","cercle"],"« Fin » signifie d'abord but, puis terme : sous un seul mot, le syllogisme compte quatre termes."],
+["On n'a jamais prouvé que Dieu n'existe pas : il existe donc.","ign",["aut","cercle","faux"],"L'absence de preuve contraire n'est pas une preuve. L'argument vaudrait tout autant en sens inverse."],
+["Aristote dit que la Terre est immobile ; elle l'est donc.","aut",["cercle","hat","homme"],"La compétence donne une raison de croire, non une preuve. Pascal réserve l'autorité à l'histoire et à la théologie, et l'écarte de la physique."],
+["J'ai rencontré deux stoïciens tristes : les stoïciens sont donc tristes.","hat",["comp","homme","ign"],"L'échantillon est trop réduit pour porter une conclusion générale."],
+["Tous les plaisirs sont des biens. Or certains biens sont nuisibles. Donc certains plaisirs sont nuisibles.","Raisonnement invalide : les biens nuisibles ne sont peut-être pas des plaisirs",["Raisonnement valide : la conclusion suit des prémisses","Raisonnement circulaire : la conclusion est déjà posée","Raisonnement valide seulement si les plaisirs existent"],"Le moyen terme « bien » n'est distribué dans aucune prémisse : le lien entre plaisirs et choses nuisibles manque."],
+["Nul homme n'est immortel. Tous les sages sont des hommes. Donc nul sage n'est immortel.","val",["comp","con","cercle"],"Syllogisme de la première figure, en Celarent."],
+["Tous les philosophes sont des lecteurs. Aucun lecteur n'est aveugle. Donc aucun philosophe n'est aveugle.","val",["hat","con","comp"],"La forme est valide, mais des prémisses sont fausses : validité et vérité sont deux choses."],
+["Si nous sommes libres, nous sommes responsables. Nous sommes libres. Donc nous sommes responsables.","val",["con","ant","cercle"],"Modus ponens : poser l'antécédent autorise à poser le conséquent."],
+["Chacun désire son propre bonheur ; donc tous désirent le bonheur de tous.","comp",["etre","equi","con"],"C'est l'objection classique à un passage du chapitre IV de L'Utilitarisme. Mill a précisé qu'il n'entendait pas ce passage ainsi."],
+["Une chose est visible quand on la voit ; une chose est donc désirable quand on la désire.","equi",["ant","comp","aut"],"« Désirable » peut signifier « qui peut être désiré » ou « qui mérite de l'être ». G. E. Moore adresse cette critique à Mill."],
+["Toute chose a une cause ; il existe donc une cause unique de toutes choses.","Glissement de quantificateurs : de « à chaque chose une cause » à « une cause pour toutes »",["Modus ponens : la conclusion suit nécessairement","Négation de l'antécédent d'une implication","Attaque contre la personne qui soutient la thèse"],"De même, chaque fils a un père, mais tous les fils n'ont pas le même père."],
+["S'il pleut, le sol est mouillé. Le sol est sec. Donc il ne pleut pas.","val",["con","ant","post"],"Modus tollens. La forme est celle de la réfutation expérimentale."],
+["L'opium fait dormir parce qu'il possède une vertu dormitive.","Fausse explication : on répète l'effet sous un autre nom",["Explication causale complète et vérifiable","Négation de l'antécédent d'une implication","Généralisation hâtive à partir d'un cas"],"La plaisanterie vient du Malade imaginaire de Molière. L'explication verbale ne donne aucun mécanisme."],
+["La roulette n'est pas tombée sur le noir depuis dix coups : le noir va donc sortir.","Erreur du joueur : on prête une mémoire à des tirages indépendants",["Induction correcte fondée sur une série longue","Modus tollens appliqué à une loi du hasard","Pétition de principe sur la nature du hasard"],"Si les tirages sont indépendants, la probabilité du coup suivant est inchangée."],
+["Cette théorie a reçu mille confirmations ; elle est donc définitivement démontrée.","Confusion entre confirmation et démonstration",["Raisonnement valide par énumération complète","Attaque contre la personne du savant","Négation de l'antécédent d'une implication"],"Une induction, même riche, reste révisable : la dinde de Russell, nourrie chaque jour, le découvre trop tard."]
+].map(x => ({ t:x[0], bon:SO[x[1]] || x[1], faux:x[2].map(y => SO[y] || y), e:x[3] }));
+
+// Dilemmes : choix = [réponse, tradition, philosophe, son argument, objection]
+D.traditions = { dev:["Le devoir","Certaines choses ne se font pas, quel qu'en soit le bénéfice.","kant"], uti:["Les conséquences","Ce qui compte, c'est le bien produit et la souffrance évitée.","mill"], ver:["La vertu","La bonne question n'est pas « que faire ? », mais « qui être ? ».","aristote"], exi:["La liberté","Aucune règle ne choisit à votre place : vous répondez de ce que vous faites.","sartre"], aut:["Autrui","La vulnérabilité de l'autre me requiert avant tout calcul.","levinas"], cri:["La critique","Avant de répondre, demandons qui a posé la question ainsi.","foucault"] };
+D.dilemmes = [
+["Le tramway","Un tramway va écraser cinq personnes. Vous pouvez l'aiguiller vers une voie où il n'en tuera qu'une.",[["J'actionne l'aiguillage","uti","mill","Cinq vies pèsent plus qu'une, et ne rien faire est aussi un choix.","Pousseriez-vous une personne sur la voie pour arrêter le tramway ? Le calcul est le même."],["Je laisse faire","dev","kant","Une personne n'est jamais un simple moyen ; son sort ne se met pas en balance.","Mais la personne seule n'est pas ici un moyen : sa mort est prévue, non voulue. Est-ce vraiment l'instrumentaliser ?"],["Je refuse que cela se calcule","ver","aristote","Aucune règle ne remplace le jugement ; même la meilleure décision laisse ici un regret.","Le regret ne dit pas quoi faire, et le tramway avance."]]],
+["Le mensonge","Un ami est caché chez vous. Ceux qui veulent le tuer vous demandent où il est.",[["Je mens sans hésiter","uti","mill","La règle de véracité sert le bien commun ; elle cède devant un bien manifestement plus grand.","Si chacun juge seul des exceptions, à quoi peut-on encore se fier ?"],["Je refuse de mentir","dev","kant","Se rendre véridique est un devoir qui ne souffre pas d'exception, dit l'opuscule de 1797.","Benjamin Constant répond qu'on ne doit la vérité qu'à celui qui y a droit."],["Je mens et j'en réponds","exi","sartre","Aucune morale générale ne décide à ma place : j'engage ma responsabilité.","Dire « j'en réponds » suffit-il à distinguer un choix juste d'un choix arbitraire ?"]]],
+["La machine à expériences","Une machine peut vous donner, pour toute la vie, l'illusion parfaite du bonheur. Vous branchez-vous ?",[["Oui","uti","epicure","Si le plaisir est le bien, qu'importe d'où il vient ?","Aimeriez-vous que vos amis fassent semblant de vous aimer, si vous n'en saviez rien ?"],["Non, je veux agir","ver","aristote","Le bonheur est une activité, non un état qu'on reçoit.","Mais votre désir d'agir vraiment n'est-il pas lui aussi un désir d'éprouver quelque chose ?"],["Non, je veux le réel","exi","nietzsche","Mieux vaut une vie affirmée jusque dans sa douleur qu'un confort sans monde.","Et pour quelqu'un dont la vie réelle n'est que souffrance ?"]]],
+["La loi injuste","Une loi votée régulièrement vous paraît gravement injuste.",[["J'obéis et je proteste","dev","kant","Usez publiquement de votre raison, mais ne ruinez pas l'état de droit.","Combien de temps ceux qui subissent la loi doivent-ils attendre que la protestation porte ?"],["Je désobéis à visage découvert","exi","arendt","La désobéissance civile est un acte public et concerté, non une exception privée.","Votre adversaire, tout aussi convaincu, peut en dire autant de la loi que vous approuvez."],["Je demande à qui elle sert","cri","marx","Le droit exprime aussi un rapport de forces ; il faut agir sur ses conditions.","Si tout droit n'est que force, au nom de quoi appelez-vous cette loi injuste ?"]]],
+["La promesse","Vous avez promis à un mourant, sans témoin, de donner sa fortune à un club de jeu. Un hôpital en a besoin.",[["Je tiens ma promesse","dev","kant","Une promesse qui cède au premier avantage n'en a jamais été une.","Qui serait lésé ? Le mort ne sent plus rien, et des vies seraient sauvées."],["Je donne à l'hôpital","uti","mill","Aucun regret du mourant, un bien immense pour les vivants.","Accepteriez-vous qu'on fasse de même de vos dernières volontés ?"],["Je cherche ce qu'il aurait voulu","ver","ricoeur","La sollicitude interprète la parole donnée au lieu de l'appliquer mécaniquement.","Interpréter la volonté d'un mort, n'est-ce pas souvent lui prêter la nôtre ?"]]],
+["Le visage à la porte","Un inconnu sans abri sonne chez vous un soir de gel. Vous êtes seul.",[["J'ouvre","aut","levinas","Son dénuement m'oblige avant que j'aie choisi d'y répondre.","Et tous les autres, dehors ? Dès qu'il y a un tiers, il faut comparer et donc juger."],["J'appelle des secours et j'attends avec lui","ver","aristote","Le courage est un milieu : ni la peur, ni la témérité.","La mesure est parfois le nom honorable de la crainte."],["Le problème est politique","cri","marx","La charité soulage l'effet et laisse la cause intacte.","La cause sera là demain ; lui, peut-être pas."]]],
+["L'œuvre et l'homme","Un très grand artiste s'est conduit de façon odieuse. Allez-vous voir son exposition ?",[["Oui, l'œuvre est autonome","dev","kant","Le jugement esthétique porte sur la forme et non sur la conduite de l'auteur.","Et si l'œuvre célèbre précisément ce qu'on lui reproche ?"],["Non","aut","levinas","Aucune beauté ne rachète la souffrance infligée.","Faudra-t-il alors enquêter sur la vie de tous les auteurs que vous admirez ?"],["J'y vais, avec ses victimes en tête","cri","foucault","La figure du grand auteur est une construction : regardons ce qu'elle a permis de taire.","Peut-on vraiment regarder un tableau en faisant une enquête ?"]]],
+["Le don parfait","Pouvez-vous donner sans rien attendre, pas même la satisfaction d'avoir donné ?",[["Non, tout don appelle un retour","cri","bourdieu","L'intervalle entre le don et le contre-don masque l'échange.","Si le désintéressement est toujours un masque, comment reconnaître un masque ?"],["Oui, par bonne volonté","dev","kant","L'action par devoir ne se règle pas sur la satisfaction qu'elle procure.","Kant admet lui-même que nous ne sommes jamais certains d'avoir agi par pur devoir."],["C'est impossible, et il faut y tendre","aut","derrida","Un don reconnu comme don s'annule ; cette impossibilité n'ôte rien à son appel.","Une exigence impossible peut-elle encore guider une action ?"]]],
+["L'anneau de Gygès","Un anneau vous rend invisible à volonté. Changez-vous de conduite ?",[["Non : l'injustice abîme l'âme","ver","platon","L'homme injuste est en guerre avec lui-même, vu ou non.","Glaucon demande de le prouver, sans rien accorder à la réputation."],["Oui, un peu, soyons honnêtes","cri","nietzsche","Notre vertu doit beaucoup au regard des autres.","Expliquer l'origine d'une vertu, est-ce en réfuter la valeur ?"],["Non : la loi est en moi","dev","kant","L'autonomie ne dépend pas du risque d'être pris.","Comment sauriez-vous que ce n'est pas l'habitude d'être vu qui parle encore ?"]]],
+["L'éternel retour","Cette vie, telle que vous l'avez vécue, reviendra identique une infinité de fois. Votre première réaction ?",[["Oui, encore une fois","exi","nietzsche","Vouloir que rien ne soit autrement : amor fati.","Dites-vous oui aussi à la souffrance des autres, qui reviendrait avec la vôtre ?"],["Ce serait un cauchemar","cri","schopenhauer","Vivre, c'est osciller entre la souffrance et l'ennui.","Pourquoi alors tenons-nous si fort à continuer ?"],["Cela ne change rien","ver","marcaurele","Seul le présent se perd ; vivre bien suffit, une fois ou mille.","L'épreuve ne porte pas sur le temps, mais sur ce que vous voulez vraiment."]]],
+["La mémoire effacée","On peut effacer le souvenir de votre plus grande douleur. Acceptez-vous ?",[["Oui","uti","epicure","L'absence de trouble est un bien ; pourquoi garder une blessure ?","Et si d'autres comptaient sur votre témoignage ?"],["Non, il fait partie de moi","exi","ricoeur","L'identité se tient dans un récit où l'épreuve a sa place.","Vous acceptez pourtant sans peine d'oublier mille autres choses."],["Je veux l'oubli, non l'effacement","exi","nietzsche","L'oubli est une force active et plastique ; l'effacement est une opération subie.","Si le résultat est le même, qu'importe la manière ?"]]],
+["Le robot médecin","Une machine diagnostique mieux que tout médecin, sans pouvoir expliquer ses réponses. À qui confiez-vous votre cas ?",[["À la machine","uti","mill","Moins d'erreurs, moins de souffrances.","Le jour où elle se trompe, qui vous répond ?"],["Au médecin","aut","canguilhem","Le malade n'est pas un cas : la médecine part de son expérience.","Seriez-vous prêt à payer cette écoute d'un risque plus élevé ?"],["À la machine, sous contrôle humain","cri","simondon","Il faut comprendre l'objet technique, sans l'adorer ni le rejeter.","Que contrôle vraiment celui qui ne peut pas comprendre la réponse ?"]]]
+].map(x => ({ t:x[0], q:x[1], c:x[2] }));
+
+Object.assign(D.emblemes, {
+confucius:'<path class="t" d="M10 12h44v40H10z"/><path d="M10 12h8v40h-8zM22 12h8v40h-8zM34 12h8v40h-8zM46 12h8v40h-8zM6 22h52M6 42h52"/>',
+nagarjuna:'<circle class="t" cx="32" cy="32" r="22"/><path d="M42 12A22 22 0 1 0 53 26" style="stroke-width:4"/><circle class="f" cx="49" cy="17" r="2"/>',
+ghazali:'<circle class="t" cx="20" cy="36" r="13"/><path d="M20 24c-6-4-13 1-11 8-5 4-2 13 5 13 4 5 12 4 14-2 6-2 7-11 1-14 0-6-6-8-9-5zM48 54c-8 0-10-8-5-14 1 3 3 3 3 0 0-6 1-10 5-14 0 8 7 11 5 19-1 6-4 9-8 9z"/><path class="d" d="M34 30h8"/>',
+ibnkhaldoun:'<path class="t" d="M20 44V28l12-10 12 10v16z"/><path d="M20 44V28l12-10 12 10v16zM28 44V34h8v10M10 40A24 24 0 0 1 20 11M44 11a24 24 0 0 1 10 29M46 52a24 24 0 0 1-28 0M20 11l-7 1M20 11l-1 7M54 40l4-6M54 40l-6-3"/>',
+elisabeth:'<path class="t" d="M8 16h48v34H8z"/><path d="M8 16h48v34H8zM8 16l24 20 24-20M8 50l17-19M56 50 39 31"/><circle class="f" cx="32" cy="37" r="5"/>',
+chatelet:'<path class="t" d="M30 14 48 46H12z"/><path d="M30 14 48 46H12zM4 34l19-4M39 30l20-6M40 33l19 2M42 36l16 9"/><path d="M52 6c3-2 7 0 7 4s-3 7-6 7-6-3-6-7 3-6 5-4zM52 6c0-2 1-3 2-4"/>',
+wollstonecraft:'<circle class="t" cx="27" cy="38" r="17"/><path d="M34 22a17 17 0 1 0 9 12M58 6C44 8 32 20 26 44M58 6c0 12-8 22-26 24M26 44l-3 8M46 12l2 8"/>',
+alain:'<path class="t" d="M32 10 52 20 32 30z"/><path d="M32 6v52M20 58h24M32 10l20 10-20 10M12 20h20M12 20l5-5M12 20l5 5M22 42h20M4 34q5-4 10 0t10 0M40 50q5-4 10 0t10 0"/>',
+jankelevitch:'<path class="t" d="M6 36h52v20H6z"/><path d="M6 36h52v20H6zM16 36v20M27 36v20M37 36v20M48 36v20"/><path d="M24 26V8l12-3v17"/><circle class="f" cx="21" cy="26" r="3.500"/><circle class="f" cx="33" cy="22" r="3.500"/><path class="d" d="M42 18q7-3 14 0M42 25q7-3 14 0"/>',
+fanon:'<path class="t" d="M32 8c-14 0-20 8-18 22 2 16 10 26 18 26z"/><path d="M32 8c14 0 20 8 18 22-2 16-10 26-18 26S16 46 14 30C12 16 18 8 32 8zM32 8v48M20 27q4-4 8 0M36 27q4-4 8 0M25 44q7 4 14 0"/>',
+foot:'<path class="t" d="M8 8h18v18H8z"/><path d="M8 8h18v16H8zM8 16h18M17 8v8M12 28v0M22 28v0M17 26v32M17 46C30 44 40 36 56 14M11 34h12M11 42h12M11 52h12M34 32l7 7M44 22l7 6"/><circle class="f" cx="12" cy="27" r="2"/><circle class="f" cx="22" cy="27" r="2"/>',
+murdoch:'<path class="t" d="M12 6h40v52H12z"/><path d="M12 6h40v52H12zM32 6v10M32 44v14M12 32h6M46 32h6M16 24c7-2 11 0 16 8 5-8 9-10 16-8-6 2-9 6-10 12l-6 8-6-8c-1-6-4-10-10-12z"/>',
+bourdieu:'<path class="t" d="M8 8h16v16H8zM40 8h16v16H40zM24 24h16v16H24zM8 40h16v16H8zM40 40h16v16H40z"/><path d="M8 8h48v48H8zM24 8v48M40 8v48M8 24h48M8 40h48"/><circle class="f" cx="16" cy="48" r="4"/><circle class="f" cx="32" cy="32" r="4"/><circle cx="48" cy="16" r="4"/>',
+butler:'<path class="t" d="M22 58c0-14 2-20 10-20s10 6 10 20z"/><circle cx="32" cy="20" r="9"/><path d="M20 58c0-16 3-23 12-23s12 7 12 23"/><path class="d" d="M20 12a15 15 0 0 0 0 16M44 12a15 15 0 0 1 0 16M13 58c0-13 1-19 5-24M51 58c0-13-1-19-5-24"/>',
+nussbaum:'<path class="t" d="M18 46h28l-4 12H22z"/><path d="M18 46h28l-4 12H22zM38 46V8M30 46c0-10-6-12-2-20 3-6 8-6 6-14M28 28c-8 1-12-3-12-9 8-1 12 3 12 9zM29 37c6 0 9 3 9 3M34 12c-1-5-5-7-9-7 0 5 4 8 9 7zM34 24h8M27 38h12"/>',
+latour:'<circle class="t" cx="32" cy="32" r="10"/><path d="M32 32 12 14M32 32l22-16M32 32 10 46M32 32l18 20M32 32v24M12 14l42 2M10 46l22 10"/><circle class="f" cx="12" cy="14" r="4"/><circle class="f" cx="54" cy="16" r="3"/><circle class="f" cx="10" cy="46" r="3"/><circle class="f" cx="50" cy="52" r="4"/><circle class="f" cx="32" cy="56" r="3"/><circle cx="32" cy="32" r="6"/>'
+});
+
+</script>
+<script>
 // Moteur : sauvegarde, progression, révision espacée, quêtes, trophées, fabrique de questions
 "use strict";
 const $ = (s, r = document) => r.querySelector(s);
@@ -1327,7 +1510,8 @@ const CLE = "anabase-v1", CLE_PARTIE = "anabase-partie";
 const NEUF = () => ({
   v: 1, t: 0, but: "", xp: 0, ob: 30, roul: 1, cartes: {}, neuves: {}, etapes: {}, boss: {}, srs: {}, au: {}, dom: {}, jours: {},
   serie: { n: 0, best: 0, last: "", epo: 1 }, quetes: { j: "", l: [], coffre: 0 }, cpt: {}, troph: {}, concours: [], carnet: {}, fav: {},
-  reg: { son: 1, theme: "auto", texte: 1, chrono: 1 }, dernier: ""
+  reg: { son: 1, theme: "auto", texte: 1, chrono: 1 }, dernier: "",
+  ench: {}, asc: { max: 0, v: 0, eq: [] }, enig: { j: "", n: 1, f: 0, faux: [] }, dil: {}
 });
 let S = NEUF();
 const stock = {
@@ -1450,6 +1634,15 @@ const TROPHEES = [
   ["banquet", "Le Banquet", "Découvrir 50 philosophes", nbCartes, 50],
   ["pantheon", "Le Panthéon", "Découvrir tous les philosophes", nbCartes, D.auteurs.length],
   ["disciple", "Disciple", "Maîtriser un philosophe à l'or", () => Object.values(S.au).filter(n => n >= 15).length, 1],
+  ["sommet", "Hors de la caverne", "Atteindre le sommet de l'Ascension", () => S.asc.v, 1],
+  ["degre5", "Le retour dans la caverne", "Vaincre l'Ascension au degré 5", () => S.asc.v, 6],
+  ["pouvoirs", "Penser avec eux", "Utiliser 50 pouvoirs de compagnons", () => S.cpt.pouvoir || 0, 50],
+  ["mneme", "L'art de la mémoire", "Retrouver 100 réponses de mémoire", () => S.cpt.memoire || 0, 100],
+  ["organon", "Organon", "Démêler 60 raisonnements", () => S.cpt.raison || 0, 60],
+  ["sphinx", "Le Sphinx", "Résoudre 15 énigmes du jour", () => S.cpt.enigme || 0, 15],
+  ["clairvoyance", "Clairvoyance", "Trouver une énigme en deux indices", () => S.cpt.clairvoyance || 0, 1],
+  ["casuiste", "Cas de conscience", "Trancher tous les dilemmes", () => Object.keys(S.dil).length, D.dilemmes.length],
+  ["glose", "Glose", "Annoter 10 cartes", () => Object.keys(S.ench).length, 10],
   ["programme", "Au programme", "Réussir toutes les étapes de l'agrégation 2027", () => D.parcours.agr.filter((_, i) => S.etapes["agr" + i]).length, D.parcours.agr.length]
 ].map(t => ({ id: t[0], nom: t[1], d: t[2], v: t[3], c: t[4] }));
 function verifierTrophees() { for (const t of TROPHEES) if (!S.troph[t.id] && t.v() >= t.c) { S.troph[t.id] = iso(); S.ob += 20; annonces.push({ k: "trophee", t }); } }
@@ -1470,7 +1663,7 @@ function maitrise(m) {
   const l = parDomaine[m] || []; return l.length ? l.reduce((s, id) => s + (S.srs[id] ? Math.min(5, S.srs[id][0]) / 5 : 0), 0) / l.length : 0;
 }
 function noter(q, ok, combo) {
-  const m = q.m;
+  const m = q.m; if (ok && q.k === "saisie") evt("memoire"); if (ok && q.id && q.id[0] === "a") evt("raison");
   if (m) { const d = S.dom[m] || [0, 0, .5]; S.dom[m] = [d[0] + (ok ? 1 : 0), d[1] + 1, d[2] * .95 + (ok ? .05 : 0)]; }
   noterMemoire(q.id, ok);
   if (ok) { if (q.a) S.au[q.a] = (S.au[q.a] || 0) + 1; evt("juste"); if (m) evt(m); evt("affilee", combo, true); }
@@ -1504,6 +1697,7 @@ D.distinctions.forEach(d => {
 });
 D.auteurs.forEach(a => Q.set("e" + a.id, () => choix({ id: "e" + a.id, q: "À quel philosophe cette image renvoie-t-elle ?", img: a.id, e: `${a.image}. ${a.these}`, a: a.id, m: "his", tag: "Image" }, a.nom, leurresAuteurs(a.id))));
 D.textes.forEach((t, i) => { t.i = i; t.ids = t.q.map(x => { const id = "x" + hash(t.s + x[0]); Q.set(id, () => choix({ id, q: x[0], txt: i, e: x[2], a: t.a, m: t.m, tag: "Explication de texte" }, x[1][0], x[1].slice(1))); return id; }); });
+D.arguments.forEach(a => { a.id = "a" + hash(a.t); Q.set(a.id, () => choix({ id: a.id, q: "Que vaut ce raisonnement ?", cit: a.t, e: a.e, m: "log", tag: "Raisonnement" }, a.bon, a.faux)); });
 const faire = id => Q.get(id)();
 
 function vfAuto(vrai) {
@@ -1529,7 +1723,7 @@ function appariement(m) {
 }
 const reserve = m => m === "his" ? [...D.citations, ...D.oeuvres].map(x => x.id).concat(D.auteurs.map(a => "e" + a.id)) : [...D.concepts, ...D.distinctions].filter(x => x.m === m).map(x => x.id);
 function questionsEtape(m, i) { const e = D.parcours[m][i]; const l = [...e.ids, ...melange(reserve(m)).slice(0, 2)].map(faire); return melange(l); }
-function questionsDomaine(m, n) { return melange([...D.parcours[m].flatMap(e => e.ids), ...reserve(m), ...D.vf.filter(v => v.m === m).map(v => v.id)]).slice(0, n).map(faire); }
+function questionsDomaine(m, n) { return melange([...D.parcours[m].flatMap(e => e.ids), ...reserve(m), ...D.vf.filter(v => v.m === m).map(v => v.id), ...(m === "log" ? D.arguments.map(a => a.id) : [])]).slice(0, n).map(faire); }
 function idsAuteur(a) { return [...DOM.flatMap(m => D.parcours[m].flatMap(e => e.ids.filter((_, i) => e.q[i][3] === a))), ...[...D.concepts, ...D.citations, ...D.oeuvres].filter(x => x.a === a).map(x => x.id), ...D.textes.filter(t => t.a === a).flatMap(t => t.ids), "e" + a]; }
 function concours(type) {
   const part = type === "agreg" ? { agr: 10, mor: 5, met: 3, log: 3, pol: 3, est: 2, shu: 2, his: 2 } : { met: 5, log: 5, mor: 5, pol: 5, est: 3, shu: 3, his: 4 };
@@ -1539,7 +1733,7 @@ function concours(type) {
 /* ---------- Cartes ---------- */
 function tirerCarte() {
   const dispo = D.auteurs.filter(a => a.r < 4), neuves = dispo.filter(a => !S.cartes[a.id]);
-  const pool = neuves.length && Math.random() < .78 ? neuves : dispo, r = Math.random(), rar = r < .12 ? 3 : r < .46 ? 2 : 1;
+  const pool = neuves.length && Math.random() < .6 ? neuves : dispo, r = Math.random(), rar = r < .12 ? 3 : r < .46 ? 2 : 1;
   let l = pool.filter(a => a.r === rar); if (!l.length) l = pool;
   return donnerCarte(l[alea(l.length)].id);
 }
@@ -1669,8 +1863,8 @@ function quitter() {
 function sortirJeu() { clearInterval(tic); $("#jeu").classList.remove("on"); J = null; rendu(); }
 
 function entetePartie() {
-  const p = J.boss ? 1 - J.hp / J.hpMax : J.mode === "doute" ? 0 : J.i / J.qs.length;
-  const vies = J.vies !== undefined && J.viesMax ? `<span class="vies" aria-label="${J.vies} vies">${Array.from({ length: J.viesMax }, (_, i) => `<svg class="ic ${i < J.vies ? "" : "off"}" viewBox="0 0 24 24">${IC.coeur}</svg>`).join("")}</span>` : "";
+  const p = J.run ? (J.run.salle + (J.qs.length ? J.i / J.qs.length : 0)) / 12 : J.boss ? 1 - J.hp / J.hpMax : J.mode === "doute" ? 0 : J.i / J.qs.length;
+  const vies = J.vies !== undefined && J.viesMax ? `<span class="vies" aria-label="${J.vies} vies">${Array.from({ length: Math.max(J.viesMax, J.vies) }, (_, i) => `<svg class="ic ${i < J.vies ? "" : "off"}" viewBox="0 0 24 24">${IC.coeur}</svg>`).join("")}</span>` : "";
   const milieu = J.mode === "doute" ? `<b class="grow">${pl(J.ok, "bonne réponse", "bonnes réponses")}</b>` : J.boss ? '<b class="grow">Disputatio</b>' : J.mode === "sprint" ? `<b class="grow">${pl(J.ok, "bonne réponse", "bonnes réponses")}</b>` : `<div class="barre" role="progressbar" aria-valuenow="${J.i}" aria-valuemax="${J.qs.length}"><i style="width:${p * 100}%"></i></div>`;
   const q = J.qs[J.i], aide = q && q.k === "qcm" && ["etape", "libre", "revision", "doute", "auteur"].includes(J.mode) ? `<button class="rond" data-a="indice" aria-label="Indice : écarter deux réponses, 5 oboles">${ic("indice")}</button>` : "";
   $("#jeu header").innerHTML = `<button class="rond" data-a="quitter" aria-label="Quitter">${ic("croix")}</button>${milieu}${J.serie > 2 ? `<span class="combo">× ${J.serie}</span>` : ""}${vies}${J.reste > 0 ? `<span class="temps" id="temps">${duree(J.reste)}</span>` : ""}${aide}`;
@@ -1681,12 +1875,17 @@ function introMaitre() {
   $("#pied").innerHTML = `<div><button class="btn" data-a="commencer">Commencer la disputatio</button></div>`;
 }
 function question() {
-  if (J.i >= J.qs.length) { if (J.mode === "doute") J.qs.push(...lotDoute()); else if (J.boss) J.qs.push(...questionsDomaine(J.m, 12)); else return terminer(); }
+  if (J.i >= J.qs.length) { if (J.mode === "doute") J.qs.push(...lotDoute()); else if (J.boss) J.qs.push(...questionsDomaine(J.m, 12)); else if (J.run) return ascSalleFinie(); else return terminer(); }
   const q = J.qs[J.i]; J.phase = "q"; J.sel = null; J.ordre = []; J.multi = []; J.lie = { n: 0, faux: 0, g: null }; J.caches = [];
   if (J.boss && S.reg.chrono) J.reste = 45;
   entetePartie(); $("#pied").className = ""; $("#pied").innerHTML = "";
-  $("#scene").innerHTML = `<div class="q">${maitreHTML()}${corps(q)}</div>`; $("#scene").scrollTop = 0;
-  if (J.mode === "concours") piedConcours(); if (q.k === "ordre" || q.k === "multi") piedValider(false);
+  $("#scene").innerHTML = `<div class="q">${maitreHTML()}${J.run ? ascBarre() : ""}${corps(q)}</div>`; $("#scene").scrollTop = 0;
+  if (J.mode === "concours") piedConcours(); if (q.k === "ordre" || q.k === "multi") piedValider(false); if (q.k === "saisie") { piedSaisie(); J.aidee = 0; } if (J.run) { ascApres(); garder(); }
+}
+function piedSaisie() { $("#pied").innerHTML = `<div><div class="ligne"><button class="btn sec" style="width:auto" data-a="saisir" data-v="0">Je ne sais plus</button><button class="btn grow" data-a="saisir" data-v="1">Valider</button></div></div>`; }
+function saisir(v) {
+  const q = J.qs[J.i]; if (J.phase !== "q" || q.k !== "saisie") return; const r = $("#rep").value.trim(); if (+v && r.length < 2) return $("#rep").focus();
+  const ok = !!+v && memeReponse(r, q.formes); $("#rep").disabled = true; $("#rep").style.borderColor = ok ? "var(--ok)" : "var(--ko)"; valider(ok, ok && sansAccent(r) === sansAccent(q.bon) ? "" : "Réponse : " + q.bon);
 }
 const maitreHTML = () => { if (!J.boss) return ""; const a = A[J.boss]; return `<div class="maitreb p${a.p}">${embleme(J.boss)}<div><p>${ty(J.mot || BOSS[J.m][1])}</p><div class="barre"><i style="width:${J.hp / J.hpMax * 100}%"></i></div></div></div>`; };
 function corps(q) {
@@ -1698,6 +1897,7 @@ function corps(q) {
   if (q.k === "paires") return tag + `<h2>${ty(q.q)}</h2><div class="paires"><div>${q.g.map(i => `<button class="opt" data-a="lier" data-c="g" data-v="${i}">${ty(q.p[i][0])}</button>`).join("")}</div><div>${q.dr.map(i => `<button class="opt" data-a="lier" data-c="d" data-v="${i}">${ty(q.p[i][1])}</button>`).join("")}</div></div>`;
   if (q.k === "ordre") return tag + avant + `<h2>${ty(q.q)}</h2><p class="mut pt">Touchez les éléments dans l'ordre voulu. Touchez de nouveau pour retirer.</p><div class="opts">${q.it.map((x, i) => `<button class="opt" data-a="ranger" data-v="${i}"><b></b><span>${ty(x.t)}${x.s ? `<small>${esc(x.s)}</small>` : ""}</span></button>`).join("")}</div>`;
   if (q.k === "multi") return tag + avant + `<h2>${ty(q.q)}</h2><div class="opts">${q.o.map((x, i) => `<button class="opt" data-a="cocher" data-v="${i}" aria-pressed="false"><b></b><span>${ty(x[0])}</span></button>`).join("")}</div>`;
+  if (q.k === "saisie") return tag + cit + `<h2>${ty(q.q)}</h2><p class="mut pt">${ty(q.sous)} Les accents et une petite faute sont acceptés.</p><input class="champ" id="rep" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Votre réponse"><p id="amorce" class="serif" style="letter-spacing:.06em;min-height:1.5em" role="status"></p><button class="onglet" style="justify-self:start" data-a="amorce">Voir la première lettre</button>`;
   if (q.k === "pb") return tag + avant + `<h2>${ty(q.q)}</h2><div class="opts">${q.o.map((x, i) => `<button class="opt" data-a="probleme" data-v="${i}"><b>${LETTRES[i]}</b><span>${ty(x[0])}</span></button>`).join("")}</div>`;
   return tag + avant + (q.img ? "" : cit) + `<h2>${ty(q.q)}</h2><div class="opts">${q.o.map((x, i) => `<button class="opt" data-a="repondre" data-v="${i}"><b>${LETTRES[i]}</b><span>${ty(x)}</span></button>`).join("")}</div>`;
 }
@@ -1750,20 +1950,20 @@ function indice() {
 function valider(ok, note = "") {
   const q = J.qs[J.i]; J.phase = "r"; J.rep++;
   J.serie = ok ? J.serie + 1 : 0; J.best = Math.max(J.best, J.serie);
-  const pts = ok ? (q.re ? 5 : 10 + Math.min(10, (J.serie - 1) * 2)) : 0;
+  const pts = ok ? (q.re || J.aidee ? 5 : 10 + Math.min(10, (J.serie - 1) * 2)) : 0;
   if (ok) { J.ok++; if (!q.re) J.ok1++; J.xp += pts; } else { J.err.push(q); if (["etape", "revision", "libre", "auteur"].includes(J.mode) && !q.re) J.qs.push({ ...(q.id ? faire(q.id) : q), re: 1 }); }
   noter(q, ok, J.serie); if (ok && q.frise) evt("frise");
-  if (J.viesMax && !ok) J.vies--; if (J.boss) { if (ok) J.hp--; J.mot = BOSS[J.m][ok ? 2 : 3]; }
+  if (J.run) { if (ok) ascJuste(); else note = [note, ascErreur()].filter(Boolean).join(" "); } else if (J.viesMax && !ok) J.vies--; if (J.boss) { if (ok) J.hp--; J.mot = BOSS[J.m][ok ? 2 : 3]; }
   son(ok ? "ok" : "ko");
   if (J.mode === "sprint") { setTimeout(() => { if (J && !J.fini) { J.i++; question(); } }, 260); return; }
   entetePartie(); sauver();
-  const rep = !ok && q.k === "qcm" ? `Réponse : ${q.o[q.ok]}` : note;
+  const rep = !ok && q.k === "qcm" ? `Réponse : ${q.o[q.ok]}${note ? ". " + note : ""}` : note;
   $("#pied").className = ok ? "ok" : "ko";
   $("#pied").innerHTML = `<div><div class="ligne"><div class="verdict grow" role="status">${ic(ok ? "coche" : "croix")}${ok ? ["Juste", "Exactement", "C'est cela", "Bien vu"][alea(4)] : q.k === "pb" && note ? "Presque" : "Pas tout à fait"}${ok ? `<span class="pt" style="font-family:var(--sans)">+${pts} XP</span>` : ""}</div>${q.id ? `<button class="rond" data-a="marquer" data-v="${q.id}" aria-label="Marquer cette question" aria-pressed="${!!S.fav[q.id]}" style="width:40px;height:40px"><svg class="ic" viewBox="0 0 24 24" ${S.fav[q.id] ? 'style="fill:currentColor"' : ""}>${IC.marque}</svg></button>` : ""}</div>${rep ? `<p><b>${ty(rep)}</b></p>` : ""}<div class="expl">${ty(q.e || "")}</div><div class="ligne">${q.a ? `<button class="btn sec" style="width:auto" data-a="fiche" data-v="${q.a}">Fiche</button>` : ""}<button class="btn grow" data-a="continuer" id="continuer">Continuer</button></div></div>`;
   $("#continuer").focus({ preventScroll: true }); garderApres();
 }
 function garderApres() { const c = { ...J, i: J.i + 1, phase: "q" }; stock.ecrire(CLE_PARTIE, c); }
-function continuer() { if (!J || J.phase !== "r") return; if ((J.viesMax && J.vies <= 0) || (J.boss && J.hp <= 0)) return terminer(); J.i++; question(); }
+function continuer() { if (!J || J.phase !== "r") return; J.aidee = 0; if ((J.viesMax && J.vies <= 0) || (J.boss && J.hp <= 0)) return terminer(); J.i++; question(); }
 function piedConcours() { $("#pied").innerHTML = `<div class="ligne" style="display:flex"><button class="btn sec" data-a="copie" data-v="passer" style="width:auto">Passer</button><button class="btn grow" data-a="copie" data-v="ok" ${J.sel === null || J.sel === undefined ? "disabled" : ""}>${J.i === J.qs.length - 1 ? "Rendre la copie" : "Suivant"}</button></div>`; }
 function copie(v) {
   const q = J.qs[J.i], rep = v === "ok" ? J.sel : null, ok = rep !== null && (q.k === "vf" ? !!rep === q.v : rep === q.ok);
@@ -1796,15 +1996,16 @@ function terminer() {
     titre = "Rapport du jury"; tete = `<p class="note">${String(n).replace(".", ",")}<span class="mut" style="font-size:.4em"> / 20</span></p>`;
     mot = (n >= 16 ? "Copie remarquable : connaissances précises, distinctions sûres." : n >= 12 ? "Bon ensemble. Des points restent à consolider avant l'écrit." : n >= 8 ? "Les bases sont là. Travaillez en priorité les domaines les plus faibles ci-dessous." : "Reprenez les étapes du parcours : l'ensemble manque encore d'assise.") + " Note indicative : elle ne mesure que les connaissances et corrige la part du hasard.";
   } else if (J.mode === "revision") { evt("revision"); titre = "Révision faite"; bonus = 30; mot = aRevoir().length ? `Il reste ${pl(aRevoir().length, "question")} à revoir aujourd'hui.` : "Votre mémoire est à jour."; }
+  else if (J.run) { const b = ascBilan(); titre = b.titre; bonus = b.bonus; ob = b.ob; tete = b.tete; mot = b.mot; }
   else if (J.mode === "atelier") { S.cpt.sujets = { ...S.cpt.sujets, [J.ref]: 1 }; evt("atelier"); titre = J.ok === 4 ? "Un plan solide" : "Atelier terminé"; bonus = 40; ob += 10; tete = `<p class="note">${J.ok}<span class="mut" style="font-size:.4em"> / 4</span></p>`; mot = "Au brouillon, reformulez maintenant la problématique avec vos propres mots."; }
   else if (J.mode === "texte") { S.cpt.textes = { ...S.cpt.textes, [J.ref]: 1 }; evt("texte"); titre = "Texte expliqué"; bonus = 30; ob += 5; }
   if (parfait) { evt("parfait"); ob += 5; }
   const actif = J.rep > 0; if (!actif) bonus = 0;
   const xp = J.xp + bonus; gagner(xp, ob); if (actif) { evt("partie"); marquerJour(); } verifierTrophees(); sauver(); son("fin");
-  recommencer = { etape: "rejouer", sprint: "rejouer", doute: "rejouer", libre: J.gen ? "rejouer" : "" }[J.mode] || (J.boss ? "rejouer" : "");
+  recommencer = { etape: "rejouer", sprint: "rejouer", doute: "rejouer", asc: "rejouer", libre: J.gen ? "rejouer" : "" }[J.mode] || (J.boss ? "rejouer" : "");
   const doms = J.parDom ? `<div class="bloc"><h3>Par domaine</h3>${Object.entries(J.parDom).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]).map(([m, d]) => `<div class="domaine" style="--c:var(--${m})"><span>${esc(D.domaines[m].nom)}</span><b>${d[0]} / ${d[1]}</b><div class="barre"><i style="width:${d[0] / d[1] * 100}%"></i></div></div>`).join("")}</div>` : "";
   const vus = new Set(), err = J.err.filter(q => { const k = q.id || q.t || q.q; if (vus.has(k)) return false; vus.add(k); return true; });
-  const fautes = err.length ? `<div class="bloc"><h3>À retenir</h3><div class="liste">${err.slice(0, 30).map(q => `<div><p class="pt mut">${ty(q.k === "vf" ? q.t : (q.cit ? "« " + q.cit + " » " : "") + q.q)}</p><p><b>${ty(q.k === "qcm" ? q.o[q.ok] : q.k === "vf" ? (q.v ? "Vrai" : "Faux") : "")}</b></p><p class="pt">${ty(q.e || "")}</p></div>`).join("")}</div></div>` : "";
+  const fautes = err.length ? `<div class="bloc"><h3>À retenir</h3><div class="liste">${err.slice(0, 30).map(q => `<div><p class="pt mut">${ty(q.k === "vf" ? q.t : (q.cit ? "« " + q.cit + " » " : "") + q.q)}</p><p><b>${ty(q.k === "qcm" ? q.o[q.ok] : q.k === "vf" ? (q.v ? "Vrai" : "Faux") : q.k === "saisie" ? q.bon : "")}</b></p><p class="pt">${ty(q.e || "")}</p></div>`).join("")}</div></div>` : "";
   $("#jeu header").innerHTML = ""; $("#pied").className = "";
   $("#scene").innerHTML = `<div class="bilan">${tete}<h1>${ty(titre)}</h1>${mot ? `<p class="mut">${ty(mot)}</p>` : ""}<div class="trio"><div><b>+${xp}</b>XP</div><div><b>+${ob}</b>oboles</div><div><b>${J.rep ? Math.round(J.ok / J.rep * 100) : 0} %</b>de justesse</div></div>${barreNiveau()}${doms}${fautes}</div>`; $("#scene").scrollTop = 0;
   $("#pied").innerHTML = `<div class="ligne" style="display:flex">${recommencer ? `<button class="btn sec" data-a="rejouer" style="width:auto">Rejouer</button>` : ""}<button class="btn grow" data-a="suite" id="continuer">Continuer</button></div>`;
@@ -1816,7 +2017,7 @@ function annoncesLegeres() {
     if (a.k === "quete") avis("coche", "Quête accomplie, +15 XP : " + a.t); if (a.k === "coffre") avis("rouleau", "Toutes les quêtes du jour : un rouleau offert"); if (a.k === "trophee") avis("trophee", "Trophée : " + a.t.nom); if (a.k === "serie" && a.n > 1) avis("flamme", `${a.n} jours de suite`); }
 }
 function suite() { const f = J && J.gagneCarte; sortirJeu(); const n = annonces.filter(a => a.k === "niveau"); annonces.length = 0; if (n.length) feteNiveau(n); }
-function rejouer() { const o = { ...J }; sortirJeu(); if (o.mode === "etape") jouerEtape(o.m, o.e); else if (o.boss) jouerMaitre(o.m); else if (o.mode === "sprint") MODES.sprint(); else if (o.mode === "doute") MODES.doute(); else if (o.gen) MODES[o.gen](o.arg); }
+function rejouer() { const o = { ...J }; sortirJeu(); if (o.mode === "etape") jouerEtape(o.m, o.e); else if (o.boss) jouerMaitre(o.m); else if (o.run) preparerAsc(); else if (o.mode === "sprint") MODES.sprint(); else if (o.mode === "doute") MODES.doute(); else if (o.gen) MODES[o.gen](o.arg); }
 
 /* ---------- Modes ---------- */
 const lotDoute = () => melange([...Q.keys()].filter(id => id[0] !== "x")).slice(0, 14).map(faire).concat([frise()]);
@@ -1847,6 +2048,164 @@ const MODES = {
 
 </script>
 <script>
+// L'Ascension (partie à embranchements), rappel de mémoire, énigme du jour, dilemmes
+"use strict";
+const sansAccent = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\(.*?\)/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+function ecart(a, b) { let p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(p[j] + 1, n[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = n; } return p[b.length]; }
+const ARTICLE = /^(le|la|les|l|un|une|des|du|de|d) /;
+function memeReponse(x, formes) { const r = sansAccent(x).replace(ARTICLE, ""); return r.length > 1 && formes.some(f => { f = sansAccent(f).replace(ARTICLE, ""); return ecart(r, f) <= (f.length > 9 ? 2 : f.length > 5 ? 1 : 0); }); }
+const nomsDe = a => { const m = a.nom.split(/[ '’]/); return [a.nom, m[m.length - 1], ...({ thomas: ["Thomas"], elisabeth: ["Élisabeth"], ghazali: ["Ghazali", "Algazel"], ibnkhaldoun: ["Khaldoun", "Ibn Khaldun"], marcaurele: ["Marc-Aurèle"], zenon: ["Zénon"], nagarjuna: ["Nagarjuna"], merleau: ["Merleau-Ponty", "Merleau"], levistrauss: ["Lévi-Strauss"], cues: ["Nicolas de Cues", "de Cues"], ockham: ["Occam", "Guillaume d'Ockham"], scot: ["Duns Scot"], chatelet: ["du Châtelet"] }[a.id] || [])]; };
+const masquer = (t, a) => { const l = a.nom.split(/[ '’-]/).filter(x => x.length > 4).map(x => sansAccent(x).slice(0, Math.max(5, x.length - 2))); return t.replace(/[\wÀ-ÿĀ-ž]+/g, m => l.some(x => sansAccent(m).startsWith(x)) ? "…" : m); };
+function saisieNotion(c) { const l = c.t.replace(/\s*\(.*\)/, ""); return { k: "saisie", id: c.id, q: "Quelle notion est ainsi définie ?", cit: c.d, sous: `Pensez à ${A[c.a].nom}.`, bon: l, formes: [c.t, l], e: `${c.t} : ${c.d} ${c.ref}.`, a: c.a, m: c.m, tag: "De mémoire" }; }
+function saisieAuteur(c) { return { k: "saisie", id: c.id, q: "Qui parle ainsi ?", cit: c.t, guil: 1, sous: D.periodes[A[c.a].p] + ".", bon: A[c.a].nom, formes: nomsDe(A[c.a]), e: `${c.s}. ${A[c.a].these}`, a: c.a, m: "his", tag: "De mémoire" }; }
+const amorce = m => m.split(" ").map(x => x[0] + " _".repeat(Math.max(0, x.length - 1))).join("   ");
+// Une notion déjà rencontrée revient d'abord : on ne demande pas de mémoire ce qu'on n'a jamais vu, tant qu'il y a le choix.
+function serieMemoire(n) { const vu = x => S.srs[x.id] ? 0 : 1, t = l => melange(l).sort((a, b) => vu(a) - vu(b)); const k = Math.ceil(n * .65); return melange([...t(D.concepts).slice(0, k).map(saisieNotion), ...t(D.citations).slice(0, n - k).map(saisieAuteur)]); }
+const serieArguments = n => melange(D.arguments).slice(0, n).map(a => faire(a.id));
+Object.assign(MODES, {
+  memoire() { lancer({ mode: "libre", gen: "memoire", titre: "De mémoire", qs: serieMemoire(8) }); },
+  arguments() { lancer({ mode: "libre", gen: "arguments", titre: "Raisonnements", qs: serieArguments(8) }); }
+});
+function reveil() { const q = J && J.qs[J.i]; if (!q || q.k !== "saisie" || J.phase !== "q") return; const e = $("#amorce"); if (!e.textContent) { J.aidee = 1; e.textContent = amorce(q.bon); $("#rep").focus(); } }
+
+/* ---------- L'Ascension ---------- */
+const POUVOIRS = [
+  { t: "Maïeutique", d: "Écarte deux réponses", ic: "indice" }, { t: "Grâce", d: "Rend une vie", ic: "coeur" }, { t: "Doute méthodique", d: "Change la question", ic: "doute" },
+  { t: "Dialectique", d: "La prochaine erreur ne coûte rien", ic: "liens" }, { t: "Épochè", d: "Suspend la question", ic: "oeil" }
+];
+const RELIQUES = {
+  lanterne: ["Lanterne de Diogène", "La première question à choix de chaque salle perd une mauvaise réponse.", "oeil"], manteau: ["Manteau de Socrate", "Une vie de plus, tout de suite et pour la suite.", "coeur"],
+  cire: ["Morceau de cire", "La première erreur de chaque étage ne coûte rien.", "retour"], lentille: ["Lentille de Spinoza", "Moitié d'XP en plus dans l'Ascension.", "etoile"],
+  horloge: ["Promenade de Kant", "Cinq bonnes réponses de suite rendent une vie.", "horloge"], herbier: ["Herbier de Rousseau", "Trois portes au lieu de deux.", "parcours"],
+  marteau: ["Marteau de Nietzsche", "Les gardiens posent une question de moins.", "flamme"], pari: ["Pari de Pascal", "Vous gagnez deux fois plus d'oboles.", "obole"], tour: ["Tour de Montaigne", "Un repos rend aussi une charge à chaque compagnon.", "livre"]
+};
+const DEGASC = ["La voie ouverte à tous.", "Les gardiens posent une question de plus.", "Une vie de moins au départ.", "Quatre questions par salle.", "Deux compagnons au lieu de trois.", "Les repos disparaissent."];
+const ETAGES = ["La caverne", "La montée", "Le grand jour"], SALLES = 4;
+const rangCarte = id => S.ench[id] || 0;
+const chargesDe = id => 1 + rangCarte(id) + (A[id].r === 4 ? 1 : 0);
+const possede = () => { const l = D.auteurs.filter(a => S.cartes[a.id]); return l.length ? l : [A.socrate]; };
+const nbComp = d => Math.min(d >= 4 ? 2 : 3, possede().length);
+let equipe = [], degAsc = null;
+function preparerAsc() {
+  if (degAsc === null || degAsc > S.asc.max) degAsc = S.asc.max;
+  const l = possede().sort((a, b) => chargesDe(b.id) - chargesDe(a.id) || (S.au[b.id] || 0) - (S.au[a.id] || 0) || a.b - b.b), n = nbComp(degAsc); equipe = (equipe.length ? equipe : S.asc.eq).filter(id => l.some(a => a.id === id)).slice(0, n);
+  for (const a of l) if (equipe.length < n && !equipe.some(id => A[id].p === a.p)) equipe.push(a.id); for (const a of l) if (equipe.length < n && !equipe.includes(a.id)) equipe.push(a.id);
+  const y = $("#fond").classList.contains("on") ? $("#feuille").scrollTop : 0;
+  feuille(`<h1 style="padding-right:50px">L'Ascension</h1><p>Trois étages, douze salles. À chaque palier, choisissez votre porte. Vos compagnons vous prêtent leur pouvoir, et rien ne se rejoue deux fois pareil.</p>
+  ${S.asc.max ? `<div class="bloc"><h3>Degré ${degAsc}</h3><div class="scroll">${DEGASC.slice(0, S.asc.max + 1).map((_, i) => `<button class="onglet" data-a="ascDegre" data-v="${i}" aria-pressed="${i === degAsc}">${i}</button>`).join("")}</div><p class="mut pt">${degAsc ? "S'ajoutent : " + DEGASC.slice(1, degAsc + 1).map(x => x[0].toLowerCase() + x.slice(1, -1)).join(" ; ") + "." : DEGASC[0]}</p></div>` : ""}
+  <button class="btn" data-a="ascPartir">Partir avec ${pl(equipe.length, "compagnon")}</button>
+  <h3>Vos compagnons</h3><div class="grille">${equipe.map(id => compHTML(A[id], 1)).join("")}</div>
+  ${l.length > n ? `<h3>Changer</h3><p class="mut pt">Le pouvoir dépend de l'époque du philosophe. Le nombre de charges monte quand vous renforcez sa carte.</p><div class="grille">${l.filter(a => !equipe.includes(a.id)).slice(0, 60).map(a => compHTML(a, 0)).join("")}</div>` : `<p class="mut pt">Ouvrez des rouleaux pour choisir parmi d'autres compagnons.</p>`}`);
+  $("#feuille").scrollTop = y;
+}
+const compHTML = (a, on) => `<div class="comp">${carteHTML(a, true, true).replace('data-a="fiche"', `data-a="ascChoisir"`).replace(/<span class="neuf">.*?<\/span>/, "")}<p class="pt"><b>${POUVOIRS[a.p].t}</b><span class="mut" style="display:block">${POUVOIRS[a.p].d}, ${chargesDe(a.id)} fois</span></p></div>`;
+function ascChoisir(id) { const k = equipe.indexOf(id); if (k >= 0) { if (possede().length <= equipe.length) return; equipe.splice(k, 1); const p = possede().find(a => !equipe.includes(a.id) && a.id !== id); equipe.push(p.id); } else { equipe.shift(); equipe.push(id); } preparerAsc(); }
+function ascPartir() {
+  const d = degAsc, v = d >= 2 ? 3 : 4; S.asc.eq = [...equipe]; evt("ascensionLancee");
+  J = { mode: "asc", titre: "L'Ascension", i: 0, ok: 0, ok1: 0, n1: 0, rep: 0, serie: 0, best: 0, err: [], xp: 0, vies: v, viesMax: v, phase: "asc", qs: [], run: { d, salle: 0, eq: equipe.map(id => ({ id, c: chargesDe(id) })), rel: [], ob: 0, ecran: "", vus: [] } };
+  fermer(); ouvrirJeu(); ascPortes();
+}
+const relique = r => J.run.rel.includes(r);
+const GENRES = {
+  dom: { ic: "livre", n: m => D.domaines[m].nom, d: "Questions du domaine" }, raison: { ic: "liens", n: () => "Raisonnements", d: "Trouver le défaut d'un argument" }, memoire: { ic: "memoire", n: () => "De mémoire", d: "Écrire la réponse sans choix" },
+  frise: { ic: "frise", n: () => "Frise", d: "Remettre dans l'ordre" }, paires: { ic: "liens", n: () => "Appariements", d: "Relier sans se tromper" }, repos: { ic: "feu", n: () => "Halte", d: "Pas de question" }
+};
+const GAINS = { ob: ["+8 oboles", "obole"], vie: ["une vie", "coeur"], charge: ["une charge par compagnon", "indice"] };
+function ascPortes() {
+  const R = J.run, s = R.salle % SALLES;
+  if (!R.portes) {
+    if (s === SALLES - 1) R.portes = [{ k: "gardien", g: "ob" }];
+    else { const n = relique("herbier") ? 3 : 2, l = melange([...melange(DOM).slice(0, 3).map(m => ({ k: "dom", m, g: Math.random() < .7 ? "ob" : "charge" })), { k: "raison", g: Math.random() < .5 ? "charge" : "vie" }, { k: "memoire", g: "vie" }, { k: "frise", g: "ob" }, { k: "paires", g: "charge" }]).slice(0, n); if (R.d < 5 && s === 2 && J.vies < J.viesMax) l[0] = { k: "repos", g: "vie" }; R.portes = melange(l); }
+  }
+  R.ecran = "portes"; J.phase = "asc"; ascEntete(); const e = Math.floor(R.salle / SALLES), g = s === SALLES - 1;
+  ascScene(`<div class="titre-decor" style="height:150px">${decor(e * 2, (s + .5) / SALLES)}</div><div><h1>${ETAGES[e]}</h1><p class="mut">Salle ${R.salle + 1} sur ${ETAGES.length * SALLES}. ${g ? "Le gardien de l'étage barre le passage." : "Quelle porte ouvrez-vous ?"}</p></div>
+  ${R.portes.map((p, i) => { const G = GENRES[p.k]; return `<button class="tuile large" data-a="ascEntrer" data-v="${i}" ${p.m ? `style="--acc:var(--${p.m})"` : ""}>${g ? ic("trophee") : G.ic === "feu" ? ic("flamme") : ic(G.ic)}<div><b>${g ? "Le gardien" : esc(G.n(p.m))}</b><span>${g ? "Une série mêlée et plus longue. Une relique à la clé." : `${G.d}. Récompense : ${GAINS[p.g][0]}`}</span></div>${ic("fleche")}</button>`; }).join("")}${ascReliques()}`); garder();
+}
+const ascReliques = () => J.run.rel.length ? `<div class="bloc"><h3>Vos reliques</h3>${J.run.rel.map(r => `<div class="ligne"><span style="color:var(--or)">${ic(RELIQUES[r][2])}</span><p class="pt"><b>${RELIQUES[r][0]}</b><br>${RELIQUES[r][1]}</p></div>`).join("")}</div>` : "";
+function ascEntete() { entetePartie(); $("#pied").className = ""; $("#pied").innerHTML = ""; }
+function ascScene(h) { $("#scene").innerHTML = `<div class="q">${h}</div>`; $("#scene").scrollTop = 0; }
+const ascDirect = q => q.k === "qcm" || q.k === "vf";
+function ascLot(p) {
+  const R = J.run, n = R.d >= 3 ? 4 : 3, frais = l => { const f = l.filter(q => !R.vus.includes(q.id)); return f.length ? f : l; };
+  if (p.k === "dom") return frais(questionsDomaine(p.m, 60)).slice(0, n); if (p.k === "raison") return frais(serieArguments(24)).slice(0, n); if (p.k === "memoire") return frais(serieMemoire(12)).slice(0, n - 1);
+  if (p.k === "frise") return Array.from({ length: n - 1 }, frise); if (p.k === "paires") return Array.from({ length: n - 1 }, () => appariement());
+  const t = 5 + (R.d >= 1 ? 1 : 0) - (relique("marteau") ? 1 : 0); return melange([...frais(melange(DOM).flatMap(m => melange(D.parcours[m].flatMap(e => e.ids)).slice(0, 2)).map(faire)).slice(0, t - 2), ...frais(serieArguments(20)).slice(0, 1), frise()]);
+}
+function ascEntrer(i) {
+  const R = J.run, p = R.portes[i]; R.p = p; if (p.k === "repos") { if (relique("tour")) R.eq.forEach(c => c.c++); return ascSalleFinie(); }
+  J.qs = ascLot(p); J.i = 0; J.qs.forEach(q => q.id && R.vus.push(q.id)); R.ecran = ""; R.prem = 1; question();
+}
+function ascBarre() { // sous l'en-tête, pendant une question
+  const R = J.run, q = J.qs[J.i];
+  return `<div class="equipe">${R.eq.map((c, i) => { const P = POUVOIRS[A[c.id].p], non = !c.c || (A[c.id].p === 0 && (q.k !== "qcm" || J.caches.length)) || (A[c.id].p === 1 && J.vies >= J.viesMax) || (A[c.id].p === 3 && R.garde); return `<button data-a="ascPouvoir" data-v="${i}" ${non ? "disabled" : ""} aria-label="${P.t} : ${P.d}, ${pl(c.c, "charge")}" class="p${A[c.id].p}"><span class="mini">${embleme(c.id)}</span><span><b>${P.t}</b><small>${P.d}</small></span><i>${c.c}</i></button>`; }).join("")}</div>${R.garde ? '<p class="pt" style="color:var(--ok)"><b>La prochaine erreur ne coûtera rien.</b></p>' : ""}`;
+}
+function ascApres() { const R = J.run; if (R.prem && relique("lanterne") && J.qs[J.i].k === "qcm") { cacher(1); $$(".equipe button").forEach(b => { if (b.classList.contains("p0")) b.disabled = true; }); } R.prem = 0; }
+function cacher(n) { const q = J.qs[J.i]; J.caches = melange([0, 1, 2, 3].filter(i => i !== q.ok)).slice(0, n); J.caches.forEach(i => { opts()[i].classList.add("barre0"); opts()[i].disabled = true; }); }
+function ascPouvoir(i) {
+  const R = J.run, c = R.eq[i], p = A[c.id].p; if (J.phase !== "q" || !c.c) return; c.c--; son("tic"); evt("pouvoir");
+  if (p === 0) cacher(2); else if (p === 1) { J.vies++; entetePartie(); } else if (p === 2) { const l = ascLot(R.p).filter(q => q.k === J.qs[J.i].k && q.id !== J.qs[J.i].id); J.qs[J.i] = l[0] || faire(melange(D.arguments)[0].id); if (J.qs[J.i].id) R.vus.push(J.qs[J.i].id); garder(); return question(); } else if (p === 3) R.garde = 1; else { J.i++; garder(); return question(); }
+  const b = $(".equipe"); b.nextElementSibling && b.nextElementSibling.matches("p.pt:not(.mut)") && b.nextElementSibling.remove(); b.outerHTML = ascBarre(); garder();
+}
+function ascErreur() { const R = J.run, e = Math.floor(R.salle / SALLES); if (R.garde) { R.garde = 0; return "Votre compagnon absorbe l'erreur."; } if (relique("cire") && R.cire !== e) { R.cire = e; return "Le morceau de cire absorbe l'erreur."; } J.vies--; return ""; }
+function ascJuste() { if (relique("horloge") && J.serie % 5 === 0 && J.vies < J.viesMax) { J.vies++; avis("coeur", "Cinq de suite : une vie retrouvée"); } }
+function ascSalleFinie() {
+  const R = J.run, p = R.p, garde = p.k === "gardien"; R.salle++; R.portes = null; J.qs = []; J.i = 0; evt("salle"); evt("recordAsc", R.salle, true);
+  if (p.g === "ob") R.ob += garde ? 15 : 8; else if (p.g === "vie") J.vies = Math.min(J.viesMax, J.vies + 1); else R.eq.forEach(c => c.c++);
+  J.xp += garde ? 25 : 8; if (R.salle >= ETAGES.length * SALLES) { R.gagne = 1; return terminer(); }
+  avis(GAINS[p.g][1], garde ? "Le gardien s'écarte" : "Salle franchie : " + GAINS[p.g][0]);
+  if (garde) { R.choix = melange(Object.keys(RELIQUES).filter(r => !relique(r))).slice(0, 3); ascRelique(); } else ascPortes(); sauver();
+}
+function ascRelique() {
+  J.run.ecran = "relique"; J.phase = "asc"; ascEntete();
+  ascScene(`<div style="text-align:center;padding-top:16px"><h1>Choisissez une relique</h1><p class="mut">Elle vous suivra jusqu'au sommet.</p></div>${J.run.choix.map(r => `<button class="tuile large" data-a="ascPrendre" data-v="${r}" style="--acc:var(--or)">${ic(RELIQUES[r][2])}<div><b>${RELIQUES[r][0]}</b><span>${RELIQUES[r][1]}</span></div>${ic("fleche")}</button>`).join("")}`); garder();
+}
+function ascPrendre(r) { J.run.rel.push(r); J.run.choix = null; if (r === "manteau") { J.viesMax++; J.vies++; } son("fin"); ascPortes(); }
+function ascReprendre() { const R = J.run; if (J.vies <= 0) return terminer(); R.ecran === "relique" ? ascRelique() : R.ecran === "portes" ? ascPortes() : question(); }
+function ascBilan() {
+  const R = J.run, neuf = R.gagne && R.d === S.asc.max && S.asc.max < DEGASC.length - 1; if (R.gagne) { evt("sommet"); if (neuf) { S.asc.max++; degAsc = S.asc.max; } S.asc.v = Math.max(S.asc.v, R.d + 1); S.roul++; }
+  if (relique("lentille")) J.xp = Math.round(J.xp * 1.5);
+  return { titre: R.gagne ? "Le soleil" : "La lumière éblouit encore", bonus: R.gagne ? 80 : 10, ob: (J.ok + R.ob) * (relique("pari") ? 2 : 1) + (R.gagne ? 30 : 0), tete: `<div class="titre-decor" style="height:170px">${decor(R.gagne ? 5 : Math.min(4, Math.floor(R.salle / 3)), .6)}</div>`, mot: R.gagne ? `Douze salles franchies au degré ${R.d}. Un rouleau vous revient.${neuf ? ` Degré ${S.asc.max} ouvert : ${DEGASC[S.asc.max][0].toLowerCase() + DEGASC[S.asc.max].slice(1)}` : ""}` : `${pl(R.salle, "salle franchie", "salles franchies")} sur ${ETAGES.length * SALLES}. Record : ${S.cpt.recordAsc || 0}. Les réponses manquées reviendront dans vos révisions.` };
+}
+
+/* ---------- Renforcer une carte ---------- */
+const PRIXR = [40, 100], NOMR = ["Carte simple", "Carte annotée", "Carte commentée"];
+function renforcerHTML(id) { const n = rangCarte(id); if (!S.cartes[id]) return ""; return `<div class="bloc"><h3>${NOMR[n]}</h3><p class="pt">Dans l'Ascension : <b>${POUVOIRS[A[id].p].t}</b>, ${POUVOIRS[A[id].p].d[0].toLowerCase() + POUVOIRS[A[id].p].d.slice(1)}, ${chargesDe(id)} fois par partie.</p>${n < 2 && !J ? `<button class="btn sec" data-a="renforcer" data-v="${id}" ${S.ob < PRIXR[n] ? "disabled" : ""}>Une charge de plus pour ${PRIXR[n]} oboles</button>${S.ob < PRIXR[n] ? `<p class="mut pt">Vous en avez ${S.ob}.</p>` : ""}` : ""}</div>`; }
+function renforcer(id) { const n = rangCarte(id); if (n > 1 || S.ob < PRIXR[n]) return; S.ob -= PRIXR[n]; S.ench[id] = n + 1; evt("renfort"); verifierTrophees(); sauver(); son("fin"); const y = $("#feuille").scrollTop; ficheOuverte(A[id]); $("#feuille").scrollTop = y; avis("etoile", NOMR[n + 1]); annoncesLegeres(); }
+
+/* ---------- Énigme du jour ---------- */
+let E = null;
+function indicesDe(a, r) {
+  const un = l => l.length ? l[Math.floor(r() * l.length)] : null, c = un(D.concepts.filter(x => x.a === a.id)), o = un(D.oeuvres.filter(x => x.a === a.id)), t = un(D.citations.filter(x => x.a === a.id));
+  return [["Son temps", D.periodes[a.p] + ". " + masquer(a.ecole, a) + "."], c && ["Une notion", masquer(c.d, a)], ["Sa pensée", masquer(a.these, a)], o && ["Une œuvre", o.t], t && ["Une phrase", "« " + masquer(t.t, a) + " »"], ["Son image", a.id, 1]].filter(Boolean);
+}
+function enigme(libre) {
+  const j = iso(); if (!libre && S.enig.j !== j) S.enig = { j, n: 1, f: 0, faux: [] };
+  const r = libre ? Math.random : graine(numJour(j) * 104729), a = D.auteurs[Math.floor(r() * D.auteurs.length)]; E = { a: a.id, l: indicesDe(a, r), libre, e: libre ? { n: 1, f: 0, faux: [] } : S.enig }; enigmeVue();
+}
+function enigmeVue() {
+  const { l, e, libre } = E, a = A[E.a], fini = e.f;
+  feuille(`<h2 style="padding-right:50px">${libre ? "Énigme libre" : "Énigme du jour"}</h2><p class="mut">Qui est-ce ? Moins vous dévoilez d'indices, plus vous gagnez.</p><div class="bloc"><div class="liste">${l.slice(0, fini ? 9 : e.n).map(x => `<div><p class="mut pt">${x[0]}</p>${x[2] ? `<div class="p${a.p}" style="width:110px;color:var(--c)">${embleme(x[1])}</div>` : `<p class="serif">${ty(x[1])}</p>`}</div>`).join("")}</div></div>${e.faux.length && !fini ? `<p class="pt" style="color:var(--ko)">Ce n'est pas ${e.faux.map(x => esc(A[x].nom)).join(", ni ")}.</p>` : ""}
+  ${fini ? `<div class="bloc" style="background:var(${fini === 1 ? "--ok2" : "--ko2"})"><h2>${esc(a.nom)}</h2><p>${fini === 1 ? `Trouvé en ${pl(e.n, "indice")} sur ${l.length}.` : "L'énigme garde son secret pour cette fois."}</p><button class="btn sec" data-a="fiche" data-v="${a.id}">Voir sa fiche</button></div><button class="btn" data-a="enigmeLibre">Une autre, pour le plaisir</button>` : `<input class="champ" id="devine" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Écrire un nom" aria-label="Votre réponse"><div id="devineL" class="scroll" style="min-height:44px"></div><button class="btn sec" data-a="enigmeSuite">${e.n < l.length ? "Un autre indice" : "Donner ma langue au chat"}</button>`}`);
+}
+function devineListe() { const r = sansAccent($("#devine").value); $("#devineL").innerHTML = r.length < 2 ? "" : D.auteurs.filter(a => sansAccent(a.nom).split(" ").some((_, i, m) => m.slice(i).join(" ").startsWith(r)) && !E.e.faux.includes(a.id)).slice(0, 8).map(a => `<button class="onglet" data-a="enigmeDire" data-v="${a.id}">${esc(a.nom)}</button>`).join("") || '<p class="mut pt">Aucun nom ne commence ainsi.</p>'; }
+function enigmeDire(id) { const e = E.e; if (e.f) return; if (id === E.a) { e.f = 1; son("ok"); enigmeFin(); } else { e.faux.push(id); son("ko"); e.n < E.l.length ? e.n++ : e.f = 2; e.f ? enigmeFin() : sauver(); } enigmeVue(); }
+function enigmeSuite() { const e = E.e; if (e.f) return; if (e.n < E.l.length) { e.n++; sauver(); } else { e.f = 2; enigmeFin(); } enigmeVue(); }
+function enigmeFin() { const e = E.e, g = e.f === 1; if (!E.libre) { if (g) { evt("enigme"); S.au[E.a] = (S.au[E.a] || 0) + 1; if (e.n <= 2) evt("clairvoyance"); } gagner(g ? 10 + 5 * (E.l.length - e.n) : 5, g ? 5 : 0); marquerJour(); } else if (g) gagner(5); finFeuille(); }
+function finFeuille() { verifierTrophees(); sauver(); annoncesLegeres(); } // les niveaux gagnés sont fêtés à la fermeture
+
+/* ---------- Dilemmes ---------- */
+function dilemmes() { feuille(`<h2 style="padding-right:50px">Dilemmes</h2><p class="mut">Il n'y a pas de bonne réponse. Choisissez, écoutez l'objection, puis maintenez ou changez.</p>${lignes(D.dilemmes.map((d, i) => [d.t, S.dil[i] ? "Votre choix : " + d.c[S.dil[i][0]][0].replace(/^./, x => x.toLowerCase()) : d.q.slice(0, 70).replace(/ \S*$/, "") + "…", S.dil[i]]), "dilemme")}${boussole()}`); }
+function dilemme(i) { const d = D.dilemmes[i]; feuille(`<h2 style="padding-right:50px">${ty(d.t)}</h2><p class="cit droit">${ty(d.q)}</p><div class="opts">${d.c.map((c, k) => `<button class="opt" data-a="dilChoix" data-v="${i}:${k}"><b>${LETTRES[k]}</b><span>${ty(c[0])}</span></button>`).join("")}</div>`); }
+function dilChoix(v) { const [i, k] = v.split(":").map(Number), c = D.dilemmes[i].c[k], a = A[c[2]]; feuille(`<p class="mut" style="padding-right:50px">${ty(D.dilemmes[i].t)}</p><h2>${ty(c[0])}</h2><div class="maitreb p${a.p}">${embleme(a.id)}<div><p>${ty(c[3])}</p><p class="pt" style="font-family:var(--sans);font-style:normal">Dans l'esprit de ${esc(a.nom)}</p></div></div><div class="bloc"><h3>L'objection</h3><p class="serif" style="font-size:1.1em">${ty(c[4])}</p></div><button class="btn" data-a="dilFin" data-v="${i}:${k}">Je maintiens</button><button class="btn sec" data-a="dilemme" data-v="${i}">Je reconsidère</button>`); }
+function dilFin(v) { const [i, k] = v.split(":").map(Number), neuf = !S.dil[i]; S.dil[i] = [k]; if (neuf) { gagner(15, 3); evt("dilemme"); S.cpt.dilemmes = Object.keys(S.dil).length; marquerJour(); } finFeuille(); dilemmes(); if (neuf) avis("coche", "Choix enregistré, +15 XP"); }
+function boussole() {
+  const c = {}; let n = 0; for (const i in S.dil) { const d = D.dilemmes[i]; if (d) { const t = d.c[S.dil[i][0]][1]; c[t] = (c[t] || 0) + 1; n++; } } if (n < 4) return `<p class="mut pt">Après quatre dilemmes, votre boussole philosophique apparaîtra ici.</p>`;
+  const l = Object.entries(c).sort((a, b) => b[1] - a[1]), T = D.traditions[l[0][0]]; return `<section class="bloc"><h2>Ma boussole philosophique</h2><p><b>${T[0]}</b>. ${ty(T[1])}</p>${l.map(([k, x]) => `<div class="domaine" style="--c:var(--acc)"><span>${D.traditions[k][0]}</span><b>${x}</b>${barre(x / n, "var(--acc)")}</div>`).join("")}<p class="mut pt">D'après ${n} dilemmes. C'est un jeu, pas un diagnostic : une tendance invite surtout à lire l'adversaire.</p></section>`;
+}
+Object.assign(QUETES, { memoire: { t: n => `Retrouver ${n} réponses de mémoire`, n: 4 }, enigme: { t: () => "Résoudre l'énigme du jour", n: 1 }, dilemme: { t: () => "Trancher un dilemme", n: 1 }, salle: { t: n => `Franchir ${n} salles de l'Ascension`, n: 4 }, raison: { t: n => `Démêler ${n} raisonnements`, n: 5 } });
+
+</script>
+<script>
 // Les écrans, les fenêtres, les commandes
 "use strict";
 let V = { n: "jour" }, filtre = { p: -1, bib: "notions", rech: "" };
@@ -1856,7 +2215,7 @@ const INSTALLEE = navigator.standalone === true || matchMedia("(display-mode: st
 /* ---------- Briques ---------- */
 function carteHTML(a, vue, bouton) {
   const ok = vue || S.cartes[a.id], m = rangMaitrise(a.id), t = bouton ? "button" : "div";
-  return `<${t} class="carte p${a.p} r${a.r} ${ok ? "" : "non"}" ${bouton ? `data-a="fiche" data-v="${a.id}" aria-label="${ok ? esc(a.nom) : "Philosophe à découvrir"}"` : ""}><div class="img">${embleme(a.id)}</div><div class="nom">${ok ? esc(a.nom) : a.r === 4 ? "Maître à vaincre" : "À découvrir"}</div>${ok && m ? `<span class="mt m${m}" title="${MAITRISES[m]}"></span>` : ""}${bouton && S.neuves[a.id] ? '<span class="neuf">Nouveau</span>' : ""}</${t}>`;
+  return `<${t} class="carte p${a.p} r${a.r} ${ok && rangCarte(a.id) ? "e" + rangCarte(a.id) : ""} ${ok ? "" : "non"}" ${bouton ? `data-a="fiche" data-v="${a.id}" aria-label="${ok ? esc(a.nom) : "Philosophe à découvrir"}"` : ""}><div class="img">${embleme(a.id)}</div><div class="nom">${ok ? esc(a.nom) : a.r === 4 ? "Maître à vaincre" : "À découvrir"}</div>${ok && m ? `<span class="mt m${m}" title="${MAITRISES[m]}"></span>` : ""}${bouton && S.neuves[a.id] ? '<span class="neuf">Nouveau</span>' : ""}</${t}>`;
 }
 const etoilesHTML = (n, max = 3) => `<span class="etoiles" aria-label="${n} étoiles sur ${max}">${Array.from({ length: max }, (_, i) => `<svg class="ic ${i < n ? "on" : "off"}" viewBox="0 0 24 24">${IC.etoile}</svg>`).join("")}</span>`;
 const barre = (p, c) => `<div class="barre"><i style="width:${Math.max(0, Math.min(1, p)) * 100}%${c ? ";background:" + c : ""}"></i></div>`;
@@ -1877,6 +2236,8 @@ const VUES = {
     <p class="serif">${ty(DEGRES[d].d)}</p><p class="mut pt">Encore ${n.c - n.r} XP avant le niveau ${n.n + 1}${suiv ? `. Prochain tableau, « ${esc(suiv.t)} », au niveau ${suiv.n}` : ""}.</p></section>
     ${pa ? `<button class="suite" style="background:var(--or);color:var(--card)" data-a="reprendre">${ic("retour")}<span class="grow"><small>Partie en cours</small><b>${ty(pa.titre || "Reprendre")}</b></span>${ic("fleche")}</button>` : ""}
     <button class="suite" data-a="${c.i >= 0 ? "etape" : "maitre"}" data-v="${c.m}${c.i >= 0 ? c.i : ""}">${embleme(ICDOM[c.m])}<span class="grow"><small>${esc(reg.nom)}</small><b>${ty(et)}</b></span>${ic("fleche")}</button>
+    <button class="asc" data-a="ascension">${decor(Math.min(5, S.asc.v + 1), .5)}<span><small>${S.asc.v ? `Degré ${S.asc.max}` : "Nouveau"}</small><b>L'Ascension</b><small>${S.asc.v ? `Sommet atteint au degré ${S.asc.v - 1}` : S.cpt.recordAsc ? `Record : ${pl(S.cpt.recordAsc, "salle")} sur 12` : "Douze salles, trois compagnons, des choix"}</small></span></button>
+    <div class="duo">${tuile("enigme", "", "loupe", "Énigme du jour", S.enig.j === iso() && S.enig.f ? (S.enig.f === 1 ? `Trouvée en ${pl(S.enig.n, "indice")}` : "À demain") : "Qui est-ce ?")}${tuile("dilemmes", "", "doute", "Dilemmes", `${Object.keys(S.dil).length} tranchés sur ${D.dilemmes.length}`)}</div>
     <div class="duo">${tuile("mode", "revision", "memoire", rev ? `Réviser ${pl(Math.min(15, rev), "question")}` : "Mémoire à jour", rev ? "Juste avant l'oubli" : Object.keys(S.srs).length ? "Revenez demain" : "Jouez, le reste suivra")}${tuile("sujet", "", "plume", "Sujet du jour", S.carnet[iso()] ? "Déjà travaillé" : D.jour[numJour() % D.jour.length])}</div>
     ${S.roul ? `<button class="btn or" data-a="ouvrir">${ic("rouleau")}Ouvrir ${S.roul > 1 ? "un de vos " + S.roul + " rouleaux" : "votre rouleau"}</button>` : ""}
     <section class="bloc"><div class="ligne"><h2 class="grow">Quêtes du jour</h2><span class="puce">${ic("rouleau")}${q.coffre ? "Reçu" : "Rouleau"}</span></div>${q.l.map(x => `<div class="quete ${x.f ? "fait" : ""}">${ic(x.f ? "coche" : "oeil")}<span>${ty(QUETES[x.k].t(x.n))}</span><b class="pt">${x.c} / ${x.n}</b>${barre(x.c / x.n, x.f ? "var(--ok)" : "")}</div>`).join("")}</section>
@@ -1895,7 +2256,7 @@ const VUES = {
   jeu() {
     const r = aRevoir().length, f = Object.keys(S.fav).length, der = S.concours[S.concours.length - 1];
     return `<div class="page"><div class="titre"><div><h1>S'exercer</h1><p class="mut">Choisissez l'effort qui vous convient</p></div></div>
-    <div class="duo">${tuile("mode", "revision", "memoire", "Révision du jour", r ? `${pl(r, "question")} à revoir` : "Tout est à jour", 1)}${tuile("concours", "", "concours", "Concours blanc", der ? `Dernière note : ${String(der.n).replace(".", ",")} / 20` : "30 questions, 25 minutes, un rapport", 1)}
+    <div class="duo">${tuile("mode", "revision", "memoire", "Révision du jour", r ? `${pl(r, "question")} à revoir` : "Tout est à jour", 1)}${tuile("ascension", "", "trophee", "L'Ascension", "Une partie différente à chaque fois", 1)}${tuile("mode", "memoire", "plume", "De mémoire", "Écrire la réponse, sans choix")}${tuile("mode", "arguments", "liens", "Raisonnements", "Valide, ou sophisme ?")}${tuile("concours", "", "concours", "Concours blanc", der ? `Dernière note : ${String(der.n).replace(".", ",")} / 20` : "30 questions, 25 minutes, un rapport", 1)}
     ${tuile("ateliers", "", "plume", "Atelier", "Problématiser et bâtir un plan")}${tuile("textes", "", "texte", "Explication", "Dix textes à expliquer")}
     ${tuile("mode", "sprint", "horloge", "Sprint", `Vrai ou faux, 60 secondes. Record : ${S.cpt.recordSprint || 0}`)}${tuile("mode", "doute", "doute", "Doute hyperbolique", `Trois erreurs et c'est fini. Record : ${S.cpt.recordDoute || 0}`)}
     ${tuile("mode", "frise", "frise", "Frise", "Remettre l'histoire dans l'ordre")}${tuile("mode", "paires", "liens", "Appariements", "Relier notions, œuvres et auteurs")}
@@ -1920,6 +2281,7 @@ const VUES = {
     <div class="trio"><div><b>${Object.keys(S.jours).length}</b>jours joués</div><div><b>${rep[1] ? Math.round(rep[0] / rep[1] * 100) : 0} %</b>de justesse</div><div><b>${S.serie.best}</b>meilleure série</div></div>
     ${INSTALLEE || ENCADRE ? "" : `<button class="btn" data-a="installer">${ic("telephone")}Installer sur mon téléphone</button>`}
     <section class="bloc"><h2>Maîtrise par domaine</h2>${DOM.map(m => `<div class="domaine" style="--c:var(--${m})"><span>${esc(D.domaines[m].nom)}</span><b>${Math.round(maitrise(m) * 100)} %</b>${barre(maitrise(m), "var(--c)")}</div>`).join("")}<p class="mut pt">Elle monte quand vous découvrez les questions d'un domaine, puis quand vous les retrouvez justes à plusieurs jours d'intervalle.</p></section>
+    ${Object.keys(S.dil).length >= 4 ? boussole() : ""}
     <section class="bloc"><h2>Seize semaines</h2><div class="chaleur" aria-label="Calendrier d'activité">${chal}</div><p class="mut pt">${pl(mem.length, "question rencontrée", "questions rencontrées")} sur ${Q.size}, dont ${anc} en mémoire longue.</p></section>
     ${S.concours.length ? `<section class="bloc"><h2>Concours blancs</h2><div class="liste">${S.concours.slice(-5).reverse().map(c => `<div class="ligne"><span class="grow">${c.f === "agreg" ? "Agrégation" : "Capes"}<span class="mut pt" style="display:block">${c.d.split("-").reverse().join("/")}, ${c.s} sur ${c.t}</span></span><b class="serif" style="font-size:1.3em">${String(c.n).replace(".", ",")}</b></div>`).join("")}</div></section>` : ""}
     <section class="bloc"><div class="ligne"><h2 class="grow">Trophées</h2><span class="puce">${tr} / ${TROPHEES.length}</span></div>${[...TROPHEES].sort((a, b) => !!S.troph[b.id] - !!S.troph[a.id] || b.v() / b.c - a.v() / a.c).map(t => { const v = Math.min(t.c, t.v()), on = S.troph[t.id]; return `<div class="troph ${on ? "on" : ""}"><span class="rond">${ic("trophee")}</span><span><b>${ty(t.nom)}</b><span class="mut pt" style="display:block">${ty(t.d)}</span>${on ? "" : barre(v / t.c, "var(--or)")}</span><span class="pt mut">${on ? "" : `${String(v).replace(".", ",")} / ${t.c}`}</span></div>`; }).join("")}</section>
@@ -1963,6 +2325,7 @@ function ficheOuverte(a) {
   ${oe.length ? `<div class="bloc"><h3>Œuvres</h3><p class="serif">${oe.map(o => `<i>${ty(o.t)}</i>${o.y ? ` (${o.y})` : ""}`).join("<br>")}</p></div>` : ""}
   <div class="bloc"><div class="ligne"><h3 class="grow">Maîtrise : ${MAITRISES[m].toLowerCase()}</h3><span class="mut pt">${m === 3 ? pl(n, "bonne réponse", "bonnes réponses") : `${n} / ${cible}`}</span></div>${barre(n / cible, "var(--or)")}</div>
   <h3>À lire avec</h3><div class="scroll">${a.liens.map(l => `<button class="onglet" data-a="fiche" data-v="${l}">${S.cartes[l] ? esc(A[l].nom) : "À découvrir"}</button>`).join("")}</div>
+  ${renforcerHTML(id)}
   ${J || nb < 3 ? "" : `<button class="btn" data-a="auteur" data-v="${id}">S'entraîner sur ${esc(a.nom)}</button>`}</div>`);
 }
 let pioche = [];
@@ -1993,7 +2356,7 @@ function reglages() {
   const r = S.reg, sel = (k, l) => `<div class="scroll">${l.map(([v, t]) => `<button class="onglet" data-a="reg" data-v="${k}:${v}" aria-pressed="${String(k === "but" ? S.but : r[k]) === String(v)}">${t}</button>`).join("")}</div>`, b = (k, t) => `<div class="reglage"><span>${t}</span><button class="bascule" role="switch" aria-checked="${!!r[k]}" aria-label="${t}" data-a="reg" data-v="${k}:${r[k] ? 0 : 1}"></button></div>`;
   feuille(`<h2>Réglages</h2><div class="bloc"><h3>Je prépare</h3>${sel("but", [["agreg", "L'agrégation"], ["capes", "Le Capes"], ["master", "Mon master"]])}</div><div class="bloc"><h3>Apparence</h3>${sel("theme", [["auto", "Automatique"], ["light", "Claire"], ["dark", "Sombre"]])}<h3>Taille du texte</h3>${sel("texte", [[.92, "Petite"], [1, "Normale"], [1.12, "Grande"], [1.25, "Très grande"]])}</div><div class="bloc">${b("son", "Sons et vibrations")}${b("chrono", "Chronomètre en disputatio")}</div>
   <div class="bloc"><h3>Ma sauvegarde</h3><p class="mut pt">${nuage ? "Votre progression est aussi conservée dans votre compte Claude." : "Votre progression reste sur cet appareil. Copiez ce code pour la transférer ou la mettre à l'abri."}</p><button class="btn sec" data-a="exporter">Copier mon code de sauvegarde</button><textarea class="champ" id="code" placeholder="Coller un code ici pour restaurer" aria-label="Code de sauvegarde"></textarea><button class="btn sec" data-a="importer">Restaurer ce code</button><button class="btn sec" style="color:var(--ko)" data-a="effacer">Tout recommencer</button></div>
-  ${ENCADRE || INSTALLEE ? "" : `<button class="btn" data-a="installer">${ic("telephone")}Installer sur mon téléphone</button>`}<p class="mut pt">Anabase fonctionne sans connexion et n'envoie aucune donnée. Les textes et citations sont donnés pour l'entraînement : vérifiez-les dans l'édition de référence avant de les citer.</p>`);
+  ${ENCADRE || INSTALLEE ? "" : `<button class="btn" data-a="installer">${ic("telephone")}Installer sur mon téléphone</button>`}<p class="mut pt">Version 2. Anabase fonctionne sans connexion et n'envoie aucune donnée. Les textes et citations sont donnés pour l'entraînement : vérifiez-les dans l'édition de référence avant de les citer.</p>`);
 }
 function bienvenue() {
   feuille(`<div class="titre-decor">${decor(0, .5)}</div><h1>Anabase</h1><p class="serif" style="font-size:1.1em">Au livre VII de la République, on quitte la caverne par degrés : les ombres, le feu, les reflets, les astres, le soleil. Chaque partie jouée vous fait monter.</p><h3>Que préparez-vous ?</h3><button class="btn" data-a="but" data-v="agreg">L'agrégation 2027</button><button class="btn sec" data-a="but" data-v="capes">Le Capes</button><button class="btn sec" data-a="but" data-v="master">Mon master, ou le plaisir</button><p class="mut pt">Ce choix règle l'ordre conseillé. Il se change dans les réglages.</p>`, true);
@@ -2009,14 +2372,16 @@ let invite = null; addEventListener("beforeinstallprompt", e => { e.preventDefau
 
 /* ---------- Commandes ---------- */
 const ACTIONS = {
-  aller: v => aller(v), region: v => aller("region", { m: v }), fermer: () => { fermer(); if (!J) rendu(true); }, reglages, sujet: sujetDuJour, noterSujet, ouvrir: ouvrirRouleau, tourner: (v, el) => tourner(+v, el), finpioche: finPioche,
+  aller: v => aller(v), region: v => aller("region", { m: v }), fermer: () => { fermer(); if (!J) { rendu(true); const n = annonces.filter(a => a.k === "niveau"); if (n.length) { annonces.length = 0; feteNiveau(n); } } }, reglages, sujet: sujetDuJour, noterSujet, ouvrir: ouvrirRouleau, tourner: (v, el) => tourner(+v, el), finpioche: finPioche,
   etape: v => jouerEtape(v.slice(0, 3), +v.slice(3)), maitre: v => jouerMaitre(v), mode: v => v === "revision" && !aRevoir().length ? avis("memoire", Object.keys(S.srs).length ? "Rien à revoir aujourd'hui. Votre mémoire est à jour." : "Jouez d'abord une étape : ses questions reviendront ici au bon moment.") : v === "marquees" && !Object.keys(S.fav).length ? avis("marque", "Touchez le marque-page après une réponse pour garder la question.") : MODES[v](),
   domaine: v => MODES.domaine(v), auteur: v => MODES.auteur(v), fiche: v => fiche(v), reveler: v => ficheOuverte(A[v]), periode: v => { filtre.p = +v; rendu(true); }, bib: v => { filtre.bib = v; filtre.rech = ""; rendu(); },
   programme: () => { filtre.bib = "concours"; aller("biblio"); }, acheter: () => { if (S.ob >= PRIX) { S.ob -= PRIX; S.roul++; ouvrirRouleau(); } },
   ateliers: () => feuille(`<h2>Atelier de dissertation</h2><p class="mut">Quatre gestes : analyser, problématiser, construire, mobiliser.</p>${lignes(D.sujets.map((s, i) => [s.q, D.domaines[s.m].nom, S.cpt.sujets && S.cpt.sujets[i]]), "atelier")}`), atelier: v => MODES.atelier(+v),
   textes: () => feuille(`<h2>Explication de texte</h2><p class="mut">Thèse, mouvement, enjeu : trois questions par texte.</p>${lignes(D.textes.map((t, i) => [A[t.a].nom, t.s, S.cpt.textes && S.cpt.textes[i]]), "texte")}`), texte: v => MODES.texte(+v),
   concours: () => feuille(`<h2>Concours blanc</h2><p>Trente questions en vingt-cinq minutes, sans correction en cours de route. Le jury rend une note sur 20 et un rapport par domaine.</p><button class="btn" data-a="lancerConcours" data-v="agreg">Agrégation 2027, avec le programme</button><button class="btn sec" data-a="lancerConcours" data-v="capes">Capes, tous domaines</button>`), lancerConcours: v => MODES.concours(v),
-  quitter, abandon: () => { fermer(); if (J && J.phase !== "r") garder(); sortirJeu(); }, reprendre: () => { const p = stock.lire(CLE_PARTIE); if (!p || !p.qs) return rendu(); J = p; J.phase = "q"; ouvrirJeu(); (J.viesMax && J.vies <= 0) || (J.boss && J.hp <= 0) ? terminer() : question(); },
+  ascension: () => { const p = stock.lire(CLE_PARTIE); p && p.run ? feuille(`<h2>Une ascension est en cours</h2><p>Vous êtes à la salle ${p.run.salle + 1}.</p><button class="btn" data-a="reprendre">Reprendre</button><button class="btn sec" data-a="ascNouvelle">En commencer une autre</button>`) : preparerAsc(); }, ascNouvelle: preparerAsc, ascDegre: v => { degAsc = +v; preparerAsc(); }, ascChoisir, ascPartir, ascEntrer: v => ascEntrer(+v), ascPouvoir: v => ascPouvoir(+v), ascPrendre, renforcer, saisir, amorce: reveil,
+  enigme: () => enigme(), enigmeLibre: () => enigme(true), enigmeDire, enigmeSuite, dilemmes, dilemme: v => dilemme(+v), dilChoix, dilFin,
+  quitter, abandon: () => { fermer(); if (J && J.phase !== "r") garder(); sortirJeu(); }, reprendre: () => { const p = stock.lire(CLE_PARTIE); if (!p || !p.qs) return rendu(); J = p; J.phase = "q"; fermer(); ouvrirJeu(); if (J.run) return ascReprendre(); (J.viesMax && J.vies <= 0) || (J.boss && J.hp <= 0) ? terminer() : question(); },
   commencer: () => { J.debut = 1; question(); }, repondre: v => repondre(+v), vf: v => vraiFaux(+v), ranger: v => ranger(+v), cocher: v => cocher(+v), probleme: v => probleme(+v), lier: (v, el) => lier(el.dataset.c, +v, el), controler, continuer, copie: v => copie(v), indice, suite, rejouer,
   marquer: (v, el) => { S.fav[v] ? delete S.fav[v] : S.fav[v] = 1; sauver(); $("svg", el).style.fill = S.fav[v] ? "currentColor" : "none"; el.setAttribute("aria-pressed", !!S.fav[v]); },
   reg: v => { const [k, x] = v.split(":"); if (k === "but") S.but = x; else S.reg[k] = k === "theme" ? x : +x; apparence(); sauver(); const y = $("#feuille").scrollTop; reglages(); $("#feuille").scrollTop = y; },
@@ -2031,10 +2396,13 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-a]"); if (!b || b.disabled) return; const f = ACTIONS[b.dataset.a]; if (f) f(b.dataset.v, b);
 });
 document.addEventListener("input", e => {
+  if (e.target.id === "devine") devineListe();
   if (e.target.id === "rech") { filtre.rech = e.target.value; $("#resultats").innerHTML = listeBib(); }
   if (e.target.id === "pb" || e.target.id === "pl") stock.ecrire("anabase-brouillon", { j: iso(), p: $("#pb").value, l: $("#pl").value });
 });
 document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.isComposing && e.target.id === "rep") { e.preventDefault(); return saisir(1); }
+  if (e.key === "Enter" && e.target.id === "devine") { const b = $$("#devineL button"); if (b.length === 1) b[0].click(); return; }
   if (/TEXTAREA|INPUT/.test(e.target.tagName)) return;
   if (e.key === "Escape") return $("#fond").classList.contains("on") ? !$("#fond").dataset.seul && ACTIONS.fermer() : J && quitter();
   if (J && !$("#fond").classList.contains("on") && J.phase === "q" && /^[1-7]$/.test(e.key)) { const b = $$("#scene .opt, #scene .vf .btn")[e.key - 1]; if (b && !b.disabled) b.click(); }
@@ -2072,7 +2440,7 @@ async function brancherNuage() {
 
 /* ---------- Départ ---------- */
 apparence(); setTimeout(rendu); if (!S.but) bienvenue(); brancherNuage();
-let jourOuvert = iso(); document.addEventListener("visibilitychange", () => { if (document.hidden && J && (J.phase === "q" || J.phase === "intro") && J.mode !== "sprint") garder(); if (!document.hidden && iso() !== jourOuvert) { jourOuvert = iso(); quetesDuJour(); if (!J && !$("#fond").classList.contains("on")) rendu(); } });
+let jourOuvert = iso(); document.addEventListener("visibilitychange", () => { if (document.hidden && J && (J.phase === "q" || J.phase === "intro" || J.phase === "asc") && J.mode !== "sprint") garder(); if (!document.hidden && iso() !== jourOuvert) { jourOuvert = iso(); quetesDuJour(); if (!J && !$("#fond").classList.contains("on")) rendu(); } });
 /* ---------- Hors ligne ---------- */
 let horsLigne = "attente";
 const TXT_HL = { attente: "Préparation du mode hors ligne… gardez le jeu ouvert.", pret: "Prêt : ce jeu marche hors ligne.", rate: "Mode hors ligne pas encore prêt. Vérifiez le réseau, puis rouvrez le jeu.", absent: "Ce navigateur ne peut pas garder le jeu. Ouvrez le lien dans Safari (iPhone) ou Chrome (Android)." };
@@ -2091,6 +2459,7 @@ async function preparerHL() {
   }
   horsLigne = "rate"; direHL();
 }
+if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if (e.data === "maj") avis("etoile", "Nouvelle version prête à la prochaine ouverture"); });
 preparerHL(); addEventListener("online", () => { if (horsLigne !== "pret") preparerHL(); });
 
 </script>
